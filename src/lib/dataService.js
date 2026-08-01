@@ -1,0 +1,242 @@
+// Simulated backend over localStorage — structured to swap for REST/MongoDB later.
+import { DISTRICTS, REGIONS } from './constants';
+
+const KEYS = { projects: 'akrsp_projects', users: 'akrsp_users', notifs: 'akrsp_notifs', session: 'akrsp_session', stages: 'akrsp_stages' };
+
+const uid = () => 'p_' + Math.random().toString(36).slice(2, 9);
+
+// ---------- SEED ----------
+const SEED_USERS = [
+  { id: 'u_admin', name: 'AKRSP Administrator', email: 'admin@akrsp.org', password: 'admin123', role: 'admin', region: null, avatar: '', status: 'active' },
+  { id: 'u_gilgit', name: 'Gilgit Regional Manager', email: 'gm.gilgit@akrsp.org', password: 'gilgit123', role: 'gm', region: 'gilgit', avatar: '', status: 'active' },
+  { id: 'u_skardu', name: 'Skardu Regional Manager', email: 'gm.skardu@akrsp.org', password: 'skardu123', role: 'gm', region: 'skardu', avatar: '', status: 'active' },
+];
+
+const P = (d, t, title, village, lat, lng, status, year, budget, ben, hh, stage, coverage, focal) => ({
+  id: uid(), site_id: 'AKRSP-' + Math.floor(1000 + Math.random()*9000),
+  title, description_short: title + ' — an AKRSP community development initiative.',
+  description_long: `${title} is part of AKRSP's ${t.replace(/_/g,' ')} programme in ${village}, ${d}. It serves ${hh} households and ${ben} direct beneficiaries, strengthening rural livelihoods and community resilience through sustained engagement, capacity building, and infrastructure support.`,
+  thematic_area: t, district: d, village, latitude: lat, longitude: lng, status, year,
+  budget, beneficiaries: ben, households: hh, coverage, focal_person: focal,
+  images: [], pipeline_stage: stage, created_by: 'admin@akrsp.org', created_date: '2024-01-15', updated_date: '2024-06-01',
+});
+
+const SEED_PROJECTS = [
+  P('Gilgit','agriculture','High-Efficiency Irrigation Network','Danyore',35.9250,74.3320,'Ongoing',2024,4200000,3200,480,'implementation','5 villages in Danyore','Gulzar Ahmed'),
+  P('Gilgit','education','Aga Khan Higher Secondary School','Gilgit',35.9221,74.3082,'Completed',2022,18500000,2400,320,'completed','Urban Gilgit','Fatima Raza'),
+  P('Gilgit','health','Maternal Health Outreach','Nagral',35.8800,74.3500,'Ongoing',2023,3100000,1800,260,'monitoring','3 union councils','Dr. Sajid Khan'),
+  P('Gilgit','climate','Glacier Lake Outburst Flood Risk Reduction','Bagrot',36.0500,74.2500,'Ongoing',2024,6800000,1500,210,'implementation','Bagrot valley','Noor ul Ain'),
+  P('Gilgit','enterprise','Women Handicraft Enterprise Hub','Gilgit',35.9300,74.2900,'Completed',2021,2400000,950,140,'completed','Gilgit town','Hina Karim'),
+  P('Gilgit','civil_society','Village Organisation Strengthening','Danyore',35.9280,74.3400,'Planned',2025,1900000,1200,180,'appraisal','Danyore cluster','Bilal Hussain'),
+
+  P('Ghizer','agriculture','Apple Orchard Modernisation','Gahkuch',36.2067,73.7643,'Ongoing',2023,3600000,2100,300,'monitoring','Gahkuch & surrounding','Karim Shah'),
+  P('Ghizer','climate','Watershed Conservation','Ishkoman',36.2500,73.7000,'Planned',2025,5200000,1400,200,'identification','Ishkoman valley','Sadia Begum'),
+  P('Ghizer','education','Community Primary School Upgrade','Phander',36.1600,73.4400,'Completed',2022,2900000,680,95,'completed','Phander village','Aslam Rana'),
+
+  P('Hunza','education','Al-Amyn Model School','Gulmit',36.3300,74.8500,'Ongoing',2024,4100000,1100,160,'implementation','Gojal valley','Rahim Jan'),
+  P('Hunza','enterprise','Apricot Value Chain Development','Karimabad',36.3167,74.6500,'Completed',2021,3200000,2400,340,'completed','Central Hunza','Shahzad Ali'),
+  P('Hunza','climate','Climate-Smart Agriculture','Aliabad',36.2600,74.7800,'Ongoing',2023,4500000,1700,240,'monitoring','Aliabad cluster','Nusrat Karim'),
+  P('Hunza','health','Mobile Health Units','Karimabad',36.3200,74.6600,'Planned',2025,3800000,2600,380,'appraisal','Hunza valley','Dr. Yasmin'),
+
+  P('Nagar','civil_society','Women Development Forums','Nagar',36.2500,74.8500,'Ongoing',2023,2100000,980,140,'implementation','Nagar valley','Zainab Bibi'),
+  P('Nagar','agriculture','Terrace Farming Rehabilitation','Hopar',36.2300,74.8700,'Completed',2022,2700000,760,110,'completed','Hopar village','Fida Ali'),
+  P('Nagar','climate','Flood Protection Bunds','Nagar',36.2550,74.8400,'Planned',2025,4900000,1300,190,'identification','Nagar riverbank','Tariq Mehmood'),
+
+  P('Astore','health','Rural Health Centre Upgrade','Astore',35.3667,74.8500,'Ongoing',2024,5500000,3200,460,'implementation','Astore town','Dr. Asif Khan'),
+  P('Astore','climate','Reforestation Drive','Rama',35.3400,74.8200,'Completed',2021,1800000,1500,220,'completed','Rama & adjoining','Gulnaz Bibi'),
+  P('Astore','enterprise','Eco-Tourism Livelihoods','Rama',35.3450,74.8100,'Planned',2025,3400000,850,120,'appraisal','Rama valley','Imran Yousaf'),
+
+  P('Skardu','education','Government School Digital Literacy','Skardu',35.2971,75.6333,'Ongoing',2023,4300000,1800,250,'monitoring','Skardu town','Sajjad Ali'),
+  P('Skardu','climate','Cold Desert Stabilisation','Skardu',35.2800,75.6800,'Planned',2025,6200000,1100,160,'identification','Cold desert fringe','Haseena Akhtar'),
+  P('Skardu','agriculture','High-Altitude Crop Trials','Skardu',35.3100,75.6000,'Completed',2022,2900000,720,100,'completed','Skardu periphery','Manzoor Hussain'),
+  P('Skardu','enterprise','Gemstone Skills Centre','Skardu',35.3000,75.6400,'Ongoing',2024,3900000,640,90,'implementation','Skardu town','Fahad Rauf'),
+
+  P('Ghanche','education','Community Girls School','Khaplu',35.2167,76.3333,'Ongoing',2024,3600000,950,135,'implementation','Khaplu','Maryam Bibi'),
+  P('Ghanche','climate','Glacier Monitoring Network','Ghanche',35.2000,76.3500,'Planned',2025,4800000,700,100,'identification','Ghanche valley','Ali Gohar'),
+  P('Ghanche','enterprise','Dry Fruit Processing Unit','Khaplu',35.2200,76.3200,'Completed',2022,2600000,580,82,'completed','Khaplu town','Rubina Shah'),
+
+  P('Kharmang','health','Safe Drinking Water Scheme','Kharmang',35.0833,76.0667,'Ongoing',2023,4100000,1700,240,'monitoring','Kharmang villages','Dr. Nadia'),
+  P('Kharmang','agriculture','Irrigation Channel Restoration','Kharmang',35.0900,76.0800,'Planned',2025,2300000,920,130,'appraisal','Kharmang valley','Rasheed Ahmed'),
+];
+
+const SEED_NOTIFS = [
+  { id: 'n1', title: 'New project added', body: '"High-Efficiency Irrigation Network" created in Gilgit.', type: 'project', read: false, date: '2024-06-01T09:20:00' },
+  { id: 'n2', title: 'Project updated', body: 'Aga Khan Higher Secondary School marked as Completed.', type: 'update', read: false, date: '2024-05-28T14:05:00' },
+  { id: 'n3', title: 'Account created', body: 'GM Skardu account activated.', type: 'user', read: true, date: '2024-05-20T11:00:00' },
+];
+
+// ---------- STORAGE ----------
+function read(key, fallback) {
+  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+  catch { return fallback; }
+}
+function write(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+
+export function seedIfEmpty() {
+  if (!localStorage.getItem(KEYS.projects)) write(KEYS.projects, SEED_PROJECTS);
+  if (!localStorage.getItem(KEYS.users)) write(KEYS.users, SEED_USERS);
+  if (!localStorage.getItem(KEYS.notifs)) write(KEYS.notifs, SEED_NOTIFS);
+  if (!localStorage.getItem(KEYS.stages)) write(KEYS.stages, ['identification','appraisal','approval','implementation','monitoring','completed']);
+}
+
+// ---------- AUTH ----------
+export const auth = {
+  login(email, password) {
+    const users = read(KEYS.users, SEED_USERS);
+    const u = users.find(x => x.email.toLowerCase() === email.toLowerCase() && x.password === password);
+    if (!u) throw new Error('Invalid email or password');
+    const safe = { id: u.id, name: u.name, email: u.email, role: u.role, region: u.region, avatar: u.avatar, status: u.status };
+    write(KEYS.session, safe);
+    return safe;
+  },
+  me() { return read(KEYS.session, null); },
+  logout() { localStorage.removeItem(KEYS.session); },
+  updateMe(data) {
+    const session = read(KEYS.session, null);
+    if (!session) return null;
+    const users = read(KEYS.users, SEED_USERS);
+    const idx = users.findIndex(u => u.id === session.id);
+    if (idx >= 0) {
+      const allowed = {};
+      ['name','avatar','password','status'].forEach(k => { if (data[k] !== undefined) allowed[k] = data[k]; });
+      users[idx] = { ...users[idx], ...allowed };
+      write(KEYS.users, users);
+    }
+    const updated = { ...session, ...(['name','avatar'].reduce((a,k)=>{ if(data[k]!==undefined) a[k]=data[k]; return a; },{})) };
+    write(KEYS.session, updated);
+    return updated;
+  },
+  changePassword(oldPw, newPw) {
+    const session = read(KEYS.session, null);
+    const users = read(KEYS.users, SEED_USERS);
+    const u = users.find(x => x.id === session.id);
+    if (!u || u.password !== oldPw) throw new Error('Current password is incorrect');
+    u.password = newPw; write(KEYS.users, users); return true;
+  },
+};
+
+// ---------- REGION SCOPING ----------
+export function allowedDistricts(user) {
+  if (!user || user.role === 'admin') return DISTRICTS.map(d => d.id);
+  return (REGIONS[user.region]?.districts) || [];
+}
+
+// ---------- PROJECTS ----------
+export const projects = {
+  list(filter = {}, user = null) {
+    let items = read(KEYS.projects, SEED_PROJECTS);
+    if (user && user.role === 'gm') {
+      const allowed = allowedDistricts(user);
+      items = items.filter(p => allowed.includes(p.district));
+    }
+    return applyFilter(items, filter);
+  },
+  all(user = null) {
+    let items = read(KEYS.projects, SEED_PROJECTS);
+    if (user && user.role === 'gm') {
+      const allowed = allowedDistricts(user);
+      items = items.filter(p => allowed.includes(p.district));
+    }
+    return items;
+  },
+  get(id) {
+    return read(KEYS.projects, SEED_PROJECTS).find(p => p.id === id) || null;
+  },
+  create(data, user) {
+    if (user && user.role === 'gm' && !allowedDistricts(user).includes(data.district)) {
+      throw new Error('You can only create projects in your assigned region.');
+    }
+    const items = read(KEYS.projects, SEED_PROJECTS);
+    const now = new Date().toISOString();
+    const rec = {
+      id: uid(), site_id: data.site_id || ('AKRSP-' + Math.floor(1000+Math.random()*9000)),
+      images: [], pipeline_stage: 'identification', created_by: user?.email || 'system',
+      created_date: now, updated_date: now, ...data,
+    };
+    items.push(rec); write(KEYS.projects, items);
+    addNotif('New project added', `"${rec.title}" created in ${rec.district}.`, 'project');
+    return rec;
+  },
+  update(id, data, user) {
+    const items = read(KEYS.projects, SEED_PROJECTS);
+    const idx = items.findIndex(p => p.id === id);
+    if (idx < 0) throw new Error('Project not found');
+    if (user && user.role === 'gm' && !allowedDistricts(user).includes(items[idx].district)) {
+      throw new Error('Not permitted to edit this project.');
+    }
+    items[idx] = { ...items[idx], ...data, updated_date: new Date().toISOString() };
+    write(KEYS.projects, items);
+    addNotif('Project updated', `"${items[idx].title}" was updated.`, 'update');
+    return items[idx];
+  },
+  remove(id) {
+    const items = read(KEYS.projects, SEED_PROJECTS).filter(p => p.id !== id);
+    write(KEYS.projects, items);
+  },
+};
+
+// ---------- USERS ----------
+export const users = {
+  list() { return read(KEYS.users, SEED_USERS); },
+  create(data) {
+    const items = read(KEYS.users, SEED_USERS);
+    if (items.find(u => u.email.toLowerCase() === data.email.toLowerCase())) throw new Error('Email already registered');
+    const rec = { id: 'u_' + Math.random().toString(36).slice(2,8), avatar: '', status: 'active', ...data };
+    items.push(rec); write(KEYS.users, items);
+    addNotif('Account created', `${rec.name} (${rec.role}) account created.`, 'user');
+    return rec;
+  },
+  update(id, data) {
+    const items = read(KEYS.users, SEED_USERS);
+    const idx = items.findIndex(u => u.id === id);
+    if (idx < 0) return null;
+    items[idx] = { ...items[idx], ...data }; write(KEYS.users, items);
+    return items[idx];
+  },
+  remove(id) {
+    const items = read(KEYS.users, SEED_USERS).filter(u => u.id !== id);
+    write(KEYS.users, items);
+  },
+};
+
+// ---------- NOTIFICATIONS ----------
+export const notifications = {
+  list() {
+    return read(KEYS.notifs, SEED_NOTIFS).sort((a,b) => new Date(b.date) - new Date(a.date));
+  },
+  unreadCount() { return this.list().filter(n => !n.read).length; },
+  markRead(id) {
+    const items = read(KEYS.notifs, SEED_NOTIFS);
+    const n = items.find(x => x.id === id); if (n) n.read = true;
+    write(KEYS.notifs, items); return items;
+  },
+  markAllRead() {
+    const items = read(KEYS.notifs, SEED_NOTIFS).map(n => ({ ...n, read: true }));
+    write(KEYS.notifs, items); return items;
+  },
+};
+function addNotif(title, body, type) {
+  const items = read(KEYS.notifs, SEED_NOTIFS);
+  items.unshift({ id: 'n_' + Date.now(), title, body, type, read: false, date: new Date().toISOString() });
+  write(KEYS.notifs, items.slice(0, 50));
+}
+
+// ---------- SHARED FILTER LOGIC ----------
+export function applyFilter(items, f = {}) {
+  return items.filter(p => {
+    if (f.search && f.search.trim()) {
+      const q = f.search.toLowerCase();
+      if (!p.title.toLowerCase().includes(q) && !p.village.toLowerCase().includes(q)) return false;
+    }
+    if (f.thematic && f.thematic !== 'all' && p.thematic_area !== f.thematic) return false;
+    if (f.district && f.district !== 'all' && p.district !== f.district) return false;
+    if (f.status && f.status !== 'all' && p.status !== f.status) return false;
+    if (f.year && f.year !== 'all' && String(p.year) !== String(f.year)) return false;
+    return true;
+  });
+}
+
+export const years = (user) => {
+  const items = projects.all(user);
+  return [...new Set(items.map(p => p.year))].sort((a,b) => b - a);
+};
