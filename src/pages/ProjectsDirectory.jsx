@@ -50,6 +50,11 @@ export default function ProjectsDirectory() {
             return (
               <div key={p.id} className="bg-white rounded-xl border border-border shadow-sm overflow-hidden flex flex-col hover:shadow-md transition-shadow">
                 <div className="h-1.5" style={{ background: t.color }} />
+                {p.images?.[0] ? (
+                  <img src={p.images[0]} alt={p.title} className="h-34 w-full object-cover" />
+                ) : (
+                  <div className="h-34 w-full" style={{ background: `linear-gradient(135deg, ${t.color}, ${t.color}44)` }} />
+                )}
                 <div className="p-4 flex-1 flex flex-col">
                   <div className="flex items-center gap-1.5 mb-1.5">
                     <span className="w-2 h-2 rounded-full" style={{ background: t.color }} />

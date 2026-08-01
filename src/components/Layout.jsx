@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { Outlet, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { useAppAuth } from '@/lib/AppAuth';
 import { notifications } from '@/lib/dataService';
+import { logo } from '@/lib/dataService';
 import { FilterProvider } from '@/lib/FilterContext';
 import {
   LayoutDashboard, Map as MapIcon, FolderKanban, FilePlus2, KanbanSquare,
@@ -47,7 +48,7 @@ export default function Layout() {
   const sidebar = (
     <aside className={`w-64 shrink-0 bg-akrsp-deep text-white flex flex-col h-full ${open ? 'fixed inset-y-0 left-0 z-50 shadow-2xl' : 'hidden'} md:flex`}>
       <div className="px-5 py-5 flex items-center gap-3 border-b border-white/10">
-        <div className="w-10 h-10 rounded-lg bg-akrsp-gold flex items-center justify-center font-bold text-akrsp-deep text-lg">A</div>
+        <img src={logo} alt="AKRSP logo" className="w-10 h-10 rounded-lg object-cover ring-2 ring-white/10" />
         <div>
           <div className="font-semibold text-sm tracking-wide">AKRSP</div>
           <div className="text-[10px] text-white/60">Projects Dashboard</div>
@@ -102,9 +103,12 @@ export default function Layout() {
         <div className="flex-1 flex flex-col min-w-0">
           <header className="h-16 shrink-0 bg-white border-b border-border flex items-center gap-4 px-4 md:px-6">
             <button className="md:hidden" onClick={() => setOpen(true)}><Menu size={22} /></button>
-            <div className="min-w-0">
-              <h1 className="text-base md:text-lg font-semibold text-akrsp-deep truncate">{current?.label || 'Dashboard'}</h1>
-              <p className="text-[11px] text-muted-foreground hidden sm:block">Aga Khan Rural Support Programme · Gilgit-Baltistan</p>
+            <div className="min-w-0 flex items-center gap-2">
+              <img src={logo} alt="AKRSP logo" className="w-8 h-8 rounded-md object-cover ring-1 ring-border" />
+              <div>
+                <h1 className="text-base md:text-lg font-semibold text-akrsp-deep truncate">{current?.label || 'Dashboard'}</h1>
+                <p className="text-[11px] text-muted-foreground hidden sm:block">Aga Khan Rural Support Programme · Gilgit-Baltistan</p>
+              </div>
             </div>
             <div className="ml-auto flex items-center gap-2 md:gap-3">
               <span className="hidden sm:flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">

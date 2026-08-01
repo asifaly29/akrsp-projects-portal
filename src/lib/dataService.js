@@ -1,5 +1,15 @@
 // Simulated backend over localStorage — structured to swap for REST/MongoDB later.
 import { DISTRICTS, REGIONS } from './constants';
+import logo from '../../assets/images/logo.png';
+import schoolImageOne from '../../assets/images/Aga Khan Higer Secondary School Gilgit/AgaKhanHigherSecondarySchoolGilgit.jpeg';
+import schoolImageTwo from '../../assets/images/Aga Khan Higer Secondary School Gilgit/10001.jpeg';
+import schoolImageThree from '../../assets/images/Aga Khan Higer Secondary School Gilgit/10002.jpeg';
+import schoolImageFour from '../../assets/images/Aga Khan Higer Secondary School Gilgit/10003.jpg';
+import irrigationImage from '../../assets/images/10003.png';
+import healthImage from '../../assets/images/10004.jpg';
+import enterpriseImage from '../../assets/images/10007.jpeg';
+
+export { logo };
 
 const KEYS = { projects: 'akrsp_projects', users: 'akrsp_users', notifs: 'akrsp_notifs', session: 'akrsp_session', stages: 'akrsp_stages' };
 
@@ -12,21 +22,21 @@ const SEED_USERS = [
   { id: 'u_skardu', name: 'Skardu Regional Manager', email: 'gm.skardu@akrsp.org', password: 'skardu123', role: 'gm', region: 'skardu', avatar: '', status: 'active' },
 ];
 
-const P = (d, t, title, village, lat, lng, status, year, budget, ben, hh, stage, coverage, focal) => ({
+const P = (d, t, title, village, lat, lng, status, year, budget, ben, hh, stage, coverage, focal, images = []) => ({
   id: uid(), site_id: 'AKRSP-' + Math.floor(1000 + Math.random()*9000),
   title, description_short: title + ' — an AKRSP community development initiative.',
   description_long: `${title} is part of AKRSP's ${t.replace(/_/g,' ')} programme in ${village}, ${d}. It serves ${hh} households and ${ben} direct beneficiaries, strengthening rural livelihoods and community resilience through sustained engagement, capacity building, and infrastructure support.`,
   thematic_area: t, district: d, village, latitude: lat, longitude: lng, status, year,
   budget, beneficiaries: ben, households: hh, coverage, focal_person: focal,
-  images: [], pipeline_stage: stage, created_by: 'admin@akrsp.org', created_date: '2024-01-15', updated_date: '2024-06-01',
+  images, pipeline_stage: stage, created_by: 'admin@akrsp.org', created_date: '2024-01-15', updated_date: '2024-06-01',
 });
 
 const SEED_PROJECTS = [
-  P('Gilgit','agriculture','High-Efficiency Irrigation Network','Danyore',35.9250,74.3320,'Ongoing',2024,4200000,3200,480,'implementation','5 villages in Danyore','Gulzar Ahmed'),
-  P('Gilgit','education','Aga Khan Higher Secondary School','Gilgit',35.9221,74.3082,'Completed',2022,18500000,2400,320,'completed','Urban Gilgit','Fatima Raza'),
-  P('Gilgit','health','Maternal Health Outreach','Nagral',35.8800,74.3500,'Ongoing',2023,3100000,1800,260,'monitoring','3 union councils','Dr. Sajid Khan'),
+  P('Gilgit','agriculture','High-Efficiency Irrigation Network','Danyore',35.9250,74.3320,'Ongoing',2024,4200000,3200,480,'implementation','5 villages in Danyore','Gulzar Ahmed',[irrigationImage]),
+  P('Gilgit','education','Aga Khan Higher Secondary School','Gilgit',35.9221,74.3082,'Completed',2022,18500000,2400,320,'completed','Urban Gilgit','Fatima Raza',[schoolImageOne, schoolImageTwo, schoolImageThree, schoolImageFour]),
+  P('Gilgit','health','Maternal Health Outreach','Nagral',35.8800,74.3500,'Ongoing',2023,3100000,1800,260,'monitoring','3 union councils','Dr. Sajid Khan',[healthImage]),
   P('Gilgit','climate','Glacier Lake Outburst Flood Risk Reduction','Bagrot',36.0500,74.2500,'Ongoing',2024,6800000,1500,210,'implementation','Bagrot valley','Noor ul Ain'),
-  P('Gilgit','enterprise','Women Handicraft Enterprise Hub','Gilgit',35.9300,74.2900,'Completed',2021,2400000,950,140,'completed','Gilgit town','Hina Karim'),
+  P('Gilgit','enterprise','Women Handicraft Enterprise Hub','Gilgit',35.9300,74.2900,'Completed',2021,2400000,950,140,'completed','Gilgit town','Hina Karim',[enterpriseImage]),
   P('Gilgit','civil_society','Village Organisation Strengthening','Danyore',35.9280,74.3400,'Planned',2025,1900000,1200,180,'appraisal','Danyore cluster','Bilal Hussain'),
 
   P('Ghizer','agriculture','Apple Orchard Modernisation','Gahkuch',36.2067,73.7643,'Ongoing',2023,3600000,2100,300,'monitoring','Gahkuch & surrounding','Karim Shah'),
