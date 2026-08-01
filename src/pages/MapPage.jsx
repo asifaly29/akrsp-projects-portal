@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAppAuth } from '@/lib/AppAuth';
 import { useFilters } from '@/lib/FilterContext';
 import { projects } from '@/lib/dataService';
@@ -11,6 +11,7 @@ import { X, MapPin, Users, Home, Wallet, ArrowRight, Phone } from 'lucide-react'
 export default function MapPage() {
   const { user } = useAppAuth();
   const { filters } = useFilters();
+  const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const [selected, setSelected] = useState(null);
   const [districtCenter, setDistrictCenter] = useState(null);
@@ -40,6 +41,7 @@ export default function MapPage() {
   const closePanel = () => setSelected(null);
 
   const t = selected ? getThematic(selected.thematic_area) : null;
+  const detailImage = selected?.images?.[0] || null;
 
   return (
     <div className="flex flex-col h-full">
@@ -70,12 +72,19 @@ export default function MapPage() {
         {selected && t && (
           <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1200] p-2 sm:p-3 md:inset-y-0 md:right-0 md:flex md:items-start md:justify-end md:p-3">
             <div className="pointer-events-auto w-full max-w-2xl rounded-xl border border-border bg-white shadow-2xl overflow-hidden fade-in md:w-[22rem] md:max-h-[calc(100vh-8rem)] md:overflow-y-auto">
-              <div className="h-24 relative" style={{ background: `linear-gradient(135deg, ${t.color}, ${t.color}cc)` }}>
+              <div className="h-32 relative" style={{ background: `linear-gradient(135deg, ${t.color}, ${t.color}cc)` }}>
+                {detailImage ? (
+                  <img src={detailImage} alt={selected.title} className="absolute inset-0 w-full h-full object-cover" />
+                ) : null}
+                <div className={`absolute inset-0 ${detailImage ? 'bg-gradient-to-t from-black/65 via-black/20 to-transparent' : ''}`} />
                 <button onClick={closePanel} className="absolute top-2 right-2 w-7 h-7 rounded-lg bg-black/20 hover:bg-black/40 text-white flex items-center justify-center">
                   <X size={15} />
                 </button>
                 <div className="absolute bottom-2 left-3 text-white">
                   <div className="text-[10px] uppercase tracking-wide opacity-80">{selected.site_id}</div>
+                  {selected.images?.length > 1 && (
+                    <div className="mt-1 text-[10px] opacity-80">{selected.images.length} photos</div>
+                  )}
                 </div>
               </div>
               <div className="p-4">
@@ -117,9 +126,9 @@ export default function MapPage() {
                 </div>
 
                 <div className="flex gap-2">
-                  <a href={`/projects/${selected.id}`} className="flex-1 h-9 rounded-lg bg-akrsp-deep text-white text-xs font-medium flex items-center justify-center gap-1.5 hover:bg-akrsp-deep/90">
+                  <button onClick={() => navigate(`/projects/${selected.slug || selected.id}`)} className="flex-1 h-9 rounded-lg bg-akrsp-deep text-white text-xs font-medium flex items-center justify-center gap-1.5 hover:bg-akrsp-deep/90">
                     See Details <ArrowRight size={13} />
-                  </a>
+                  </button>
                 </div>
               </div>
             </div>

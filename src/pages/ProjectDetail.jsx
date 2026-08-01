@@ -13,7 +13,13 @@ export default function ProjectDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [imgIdx, setImgIdx] = useState(0);
+  const [imgError, setImgError] = useState(false);
   const project = useMemo(() => projects.get(id), [id]);
+
+  useEffect(() => {
+    setImgIdx(0);
+    setImgError(false);
+  }, [project?.id]);
 
   if (!project) {
     return (
@@ -27,7 +33,8 @@ export default function ProjectDetail() {
   const t = getThematic(project.thematic_area);
   const status = STATUS_OPTIONS.find(s => s.id === project.status);
   const stage = getStage(project.pipeline_stage);
-  const imgs = project.images && project.images.length ? project.images : null;
+  const imgs = Array.isArray(project.images) && project.images.length ? project.images : [];
+  const activeImage = imgs[imgIdx] || null;
 
   return (
     <div className="p-4 md:p-6 max-w-5xl mx-auto">
@@ -35,9 +42,9 @@ export default function ProjectDetail() {
 
       {/* Hero gallery */}
       <div className="rounded-xl overflow-hidden border border-border mb-5 bg-stone-100">
-        {imgs ? (
+        {activeImage && !imgError ? (
           <div className="relative">
-            <img src={imgs[imgIdx]} className="w-full h-64 md:h-80 object-cover" alt=""/>
+            <img src={activeImage} className="w-full h-64 md:h-80 object-cover" alt={project.title} onError={() => setImgError(true)} />
             {imgs.length > 1 && <>
               <button onClick={()=>setImgIdx(i=>(i-1+imgs.length)%imgs.length)} className="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/40 text-white flex items-center justify-center hover:bg-black/60"><ChevronLeft size={18}/></button>
               <button onClick={()=>setImgIdx(i=>(i+1)%imgs.length)} className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/40 text-white flex items-center justify-center hover:bg-black/60"><ChevronRight size={18}/></button>

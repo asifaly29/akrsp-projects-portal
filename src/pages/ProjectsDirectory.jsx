@@ -68,7 +68,7 @@ export default function ProjectsDirectory() {
                     <span className="text-[10px] text-muted-foreground">{p.year}</span>
                   </div>
                   <div className="flex gap-2">
-                    <button onClick={()=>navigate(`/projects/${p.id}`)} className="flex-1 h-8 rounded-lg border border-border text-xs font-medium text-akrsp-deep hover:bg-muted flex items-center justify-center gap-1">See Details <ArrowRight size={12}/></button>
+                    <button onClick={()=>navigate(`/projects/${p.slug || p.id}`)} className="flex-1 h-8 rounded-lg border border-border text-xs font-medium text-akrsp-deep hover:bg-muted flex items-center justify-center gap-1">See Details <ArrowRight size={12}/></button>
                     <button onClick={()=>navigate(`/map?flyto=${p.id}`)} className="h-8 px-2.5 rounded-lg bg-akrsp-deep text-white text-xs font-medium hover:bg-akrsp-deep/90 flex items-center gap-1"><MapPin size={12}/> Fly</button>
                   </div>
                 </div>
@@ -103,7 +103,7 @@ export default function ProjectsDirectory() {
                     <td className="px-3 py-2.5 text-xs">{p.beneficiaries.toLocaleString()}</td>
                     <td className="px-3 py-2.5 text-right">
                       <div className="flex justify-end gap-1.5">
-                        <button onClick={()=>navigate(`/projects/${p.id}`)} className="text-[11px] px-2 py-1 rounded border border-border hover:bg-muted text-akrsp-deep">Details</button>
+                        <button onClick={()=>navigate(`/projects/${p.slug || p.id}`)} className="text-[11px] px-2 py-1 rounded border border-border hover:bg-muted text-akrsp-deep">Details</button>
                         <button onClick={()=>navigate(`/map?flyto=${p.id}`)} className="text-[11px] px-2 py-1 rounded bg-akrsp-deep text-white">Fly</button>
                       </div>
                     </td>

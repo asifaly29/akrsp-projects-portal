@@ -22,8 +22,11 @@ const SEED_USERS = [
   { id: 'u_skardu', name: 'Skardu Regional Manager', email: 'gm.skardu@akrsp.org', password: 'skardu123', role: 'gm', region: 'skardu', avatar: '', status: 'active' },
 ];
 
+const slugify = (value) => String(value).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+
 const P = (d, t, title, village, lat, lng, status, year, budget, ben, hh, stage, coverage, focal, images = []) => ({
   id: uid(), site_id: 'AKRSP-' + Math.floor(1000 + Math.random()*9000),
+  slug: slugify(title),
   title, description_short: title + ' — an AKRSP community development initiative.',
   description_long: `${title} is part of AKRSP's ${t.replace(/_/g,' ')} programme in ${village}, ${d}. It serves ${hh} households and ${ben} direct beneficiaries, strengthening rural livelihoods and community resilience through sustained engagement, capacity building, and infrastructure support.`,
   thematic_area: t, district: d, village, latitude: lat, longitude: lng, status, year,
@@ -82,12 +85,41 @@ function read(key, fallback) {
 }
 function write(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
 
+function normalizeProjects(items = []) {
+  const next = Array.isArray(items) ? [...items] : [];
+  SEED_PROJECTS.forEach(seed => {
+    const idx = next.findIndex(p => p.title === seed.title);
+    if (idx >= 0) {
+      next[idx] = {
+        ...next[idx],
+        ...seed,
+        id: next[idx].id || seed.id,
+        site_id: next[idx].site_id || seed.site_id,
+        images: (next[idx].images && next[idx].images.length ? next[idx].images : seed.images),
+      };
+    } else {
+      next.push({ ...seed, id: uid(), site_id: seed.site_id || ('AKRSP-' + Math.floor(1000 + Math.random() * 9000)) });
+    }
+  });
+  return next;
+}
+
+function readProjects() {
+  const stored = read(KEYS.projects, SEED_PROJECTS);
+  const normalized = normalizeProjects(stored);
+  if (JSON.stringify(normalized) !== JSON.stringify(stored)) write(KEYS.projects, normalized);
+  return normalized;
+}
+
 export function seedIfEmpty() {
-  if (!localStorage.getItem(KEYS.projects)) write(KEYS.projects, SEED_PROJECTS);
+  const projectsState = readProjects();
+  if (!localStorage.getItem(KEYS.projects)) write(KEYS.projects, projectsState);
   if (!localStorage.getItem(KEYS.users)) write(KEYS.users, SEED_USERS);
   if (!localStorage.getItem(KEYS.notifs)) write(KEYS.notifs, SEED_NOTIFS);
   if (!localStorage.getItem(KEYS.stages)) write(KEYS.stages, ['identification','appraisal','approval','implementation','monitoring','completed']);
 }
+
+seedIfEmpty();
 
 // ---------- AUTH ----------
 export const auth = {
@@ -134,7 +166,7 @@ export function allowedDistricts(user) {
 // ---------- PROJECTS ----------
 export const projects = {
   list(filter = {}, user = null) {
-    let items = read(KEYS.projects, SEED_PROJECTS);
+    let items = readProjects();
     if (user && user.role === 'gm') {
       const allowed = allowedDistricts(user);
       items = items.filter(p => allowed.includes(p.district));
@@ -142,7 +174,7 @@ export const projects = {
     return applyFilter(items, filter);
   },
   all(user = null) {
-    let items = read(KEYS.projects, SEED_PROJECTS);
+    let items = readProjects();
     if (user && user.role === 'gm') {
       const allowed = allowedDistricts(user);
       items = items.filter(p => allowed.includes(p.district));
@@ -150,7 +182,8 @@ export const projects = {
     return items;
   },
   get(id) {
-    return read(KEYS.projects, SEED_PROJECTS).find(p => p.id === id) || null;
+    const items = readProjects();
+    return items.find(p => p.id === id || p.site_id === id || p.slug === String(id).toLowerCase() || String(p.title).toLowerCase().replace(/[^a-z0-9]+/g, '-') === String(id).toLowerCase()) || null;
   },
   create(data, user) {
     if (user && user.role === 'gm' && !allowedDistricts(user).includes(data.district)) {
@@ -180,7 +213,7 @@ export const projects = {
     return items[idx];
   },
   remove(id) {
-    const items = read(KEYS.projects, SEED_PROJECTS).filter(p => p.id !== id);
+    const items = readProjects().filter(p => p.id !== id);
     write(KEYS.projects, items);
   },
 };

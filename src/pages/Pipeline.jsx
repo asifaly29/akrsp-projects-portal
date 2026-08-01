@@ -42,7 +42,7 @@ export default function Pipeline() {
                           <Draggable key={p.id} draggableId={p.id} index={i}>
                             {(prov) => (
                               <div ref={prov.innerRef} {...prov.draggableProps} {...prov.dragHandleProps}
-                                onClick={()=>navigate(`/projects/${p.id}`)}
+                                onClick={()=>navigate(`/projects/${p.slug || p.id}`)}
                                 className="bg-white rounded-lg border border-border p-2.5 shadow-sm cursor-pointer hover:shadow-md transition-shadow">
                                 <div className="flex items-center gap-1.5 mb-1">
                                   <span className="w-2 h-2 rounded-full" style={{background:t.color}}/>
