@@ -1,0 +1,188 @@
+Site ID,Site Name,Thematic Area,Intervention,District,Region,Village,Status,Year,Beneficiaries,Households,Budget (M PKR),Coverage,Focal Person,Contact,Latitude,Longitude
+AKRSP-01,Hopar Local Support Organisations Site,Civil Society,Local Support Organisations (LSOs),Chitral,Khyber Pakhtunkhwa,Hopar,Completed,2018,2293,520,0.79,27.8,Ghulam Abbas,+92 396 8962657,35.87311,71.86078
+AKRSP-02,Oshikhandass Local Support Organisations Site,Civil Society,Local Support Organisations (LSOs),Chitral,Khyber Pakhtunkhwa,Oshikhandass,Completed,2014,2031,338,8.35,16.3,Ali Madad,+92 370 8854586,35.79033,71.65919
+AKRSP-03,Oshikhandass Local Support Organisations Site,Civil Society,Local Support Organisations (LSOs),Upper Chitral,Khyber Pakhtunkhwa,Oshikhandass,Completed,2015,593,85,10.74,6.3,Rukhsana Begum,+92 354 6446661,36.22985,72.30752
+AKRSP-04,Jutial Local Support Organisations Site,Civil Society,Local Support Organisations (LSOs),Nagar,Gilgit-Baltistan,Jutial,Planned,2012,355,85,8.00,21.7,Ghulam Abbas,+92 389 5095073,36.2653,74.81888
+AKRSP-05,Gakuch Local Support Organisations Site,Civil Society,Local Support Organisations (LSOs),Astore,Gilgit-Baltistan,Gakuch,Completed,2004,369,73,9.62,37.2,Ali Madad,+92 382 7413172,35.47972,74.95938
+AKRSP-06,Oshikhandass GETA Forums Site,Civil Society,GETA Forums,Hunza,Gilgit-Baltistan,Oshikhandass,Planned,2020,2009,310,8.13,27.4,Ghulam Abbas,+92 340 5845495,36.42963,74.75269
+AKRSP-07,Gupis GETA Forums Site,Civil Society,GETA Forums,Ghanche,Gilgit-Baltistan,Gupis,Ongoing,2003,1263,194,2.61,17.3,Didar Hussain,+92 361 7976656,35.23211,76.3801
+AKRSP-08,Gakuch GETA Forums Site,Civil Society,GETA Forums,Gilgit,Gilgit-Baltistan,Gakuch,Completed,2004,1618,260,4.07,19.7,Sher Ali,+92 379 4419962,35.82088,74.43734
+AKRSP-09,Phander GETA Forums Site,Civil Society,GETA Forums,Shigar,Gilgit-Baltistan,Phander,Completed,2025,655,113,4.13,13.5,Ghulam Abbas,+92 382 1235884,35.5334,75.63119
+AKRSP-10,Passu GETA Forums Site,Civil Society,GETA Forums,Chitral,Khyber Pakhtunkhwa,Passu,Completed,2024,423,74,7.17,23.0,Nasreen Akhtar,+92 363 7667407,35.89972,71.73575
+AKRSP-11,Khaplu GETA Forums Site,Civil Society,GETA Forums,Upper Chitral,Khyber Pakhtunkhwa,Khaplu,Ongoing,2025,1144,244,10.25,7.3,Nasreen Akhtar,+92 378 3107879,36.29209,72.10026
+AKRSP-12,Aliabad GETA Forums Site,Civil Society,GETA Forums,Ghizer,Gilgit-Baltistan,Aliabad,Completed,2023,59,9,6.23,24.5,Yasmin Karim,+92 388 5309797,36.1121,73.84442
+AKRSP-13,Phander GETA Forums Site,Civil Society,GETA Forums,Upper Chitral,Khyber Pakhtunkhwa,Phander,Ongoing,2000,2193,420,0.90,27.7,Karim Shah,+92 346 7340986,36.13375,72.31842
+AKRSP-14,Sost GETA Forums Site,Civil Society,GETA Forums,Skardu,Gilgit-Baltistan,Sost,Completed,2001,2705,565,6.18,33.4,Didar Hussain,+92 384 2785021,35.32544,75.76779
+AKRSP-15,Passu Community Based Saving Groups Site,Civil Society,Community Based Saving Groups (CBSGs),Shigar,Gilgit-Baltistan,Passu,Completed,2020,985,144,9.45,10.4,Karim Shah,+92 374 2989127,35.43368,75.76033
+AKRSP-16,Chalt Community Based Saving Groups Site,Civil Society,Community Based Saving Groups (CBSGs),Kharmang,Gilgit-Baltistan,Chalt,Completed,2015,1678,405,2.71,29.0,Sultan Ali,+92 389 2982613,35.14499,75.92283
+AKRSP-17,Phander Community Based Saving Groups Site,Civil Society,Community Based Saving Groups (CBSGs),Astore,Gilgit-Baltistan,Phander,Completed,2018,2529,609,4.43,38.4,Ghulam Abbas,+92 382 7238269,35.40766,74.97707
+AKRSP-18,Oshikhandass Community Based Saving Groups Site,Civil Society,Community Based Saving Groups (CBSGs),Nagar,Gilgit-Baltistan,Oshikhandass,Completed,2025,2746,530,5.72,36.9,Ali Madad,+92 366 6184553,36.27456,74.76757
+AKRSP-19,Minapin Community Based Saving Groups Site,Civil Society,Community Based Saving Groups (CBSGs),Ghizer,Gilgit-Baltistan,Minapin,Completed,2021,141,21,6.27,7.8,Didar Hussain,+92 379 9977702,36.05077,73.63709
+AKRSP-20,Karimabad Community Based Saving Groups Site,Civil Society,Community Based Saving Groups (CBSGs),Ghanche,Gilgit-Baltistan,Karimabad,Completed,2013,2874,541,5.88,2.3,Bibi Hajra,+92 392 3304636,35.04553,76.45972
+AKRSP-21,Aliabad Community Based Saving Groups Site,Civil Society,Community Based Saving Groups (CBSGs),Ghanche,Gilgit-Baltistan,Aliabad,Completed,2001,2661,395,6.25,3.1,Zainab Khan,+92 371 4015633,35.20041,76.2396
+AKRSP-22,Jutial Community Based Saving Groups Site,Civil Society,Community Based Saving Groups (CBSGs),Upper Chitral,Khyber Pakhtunkhwa,Jutial,Planned,1999,1751,276,9.11,19.9,Bibi Hajra,+92 396 9980109,36.19528,72.35484
+AKRSP-23,Mastuj Village-wise Community Demographics Site,Civil Society,Village-wise Community Demographics,Astore,Gilgit-Baltistan,Mastuj,Completed,2002,1401,212,10.41,7.1,Bibi Hajra,+92 342 7670062,35.29873,74.83828
+AKRSP-24,Minapin Village-wise Community Demographics Site,Civil Society,Village-wise Community Demographics,Astore,Gilgit-Baltistan,Minapin,Completed,2023,2730,394,3.14,18.8,Nasreen Akhtar,+92 344 1445827,35.23662,74.94845
+AKRSP-25,Oshikhandass Village-wise Community Demographics Site,Civil Society,Village-wise Community Demographics,Hunza,Gilgit-Baltistan,Oshikhandass,Ongoing,2013,1435,299,10.00,31.2,Sher Ali,+92 345 7700742,36.3318,74.66751
+AKRSP-26,Garam Chashma Village-wise Community Demographics Site,Civil Society,Village-wise Community Demographics,Astore,Gilgit-Baltistan,Garam Chashma,Completed,2013,466,81,6.21,24.2,Yasmin Karim,+92 361 3283441,35.48247,74.91246
+AKRSP-27,Hopar Village-wise Community Demographics Site,Civil Society,Village-wise Community Demographics,Upper Chitral,Khyber Pakhtunkhwa,Hopar,Completed,2024,1231,259,1.20,11.2,Yasmin Karim,+92 348 2143915,36.34373,72.25448
+AKRSP-28,Booni Village-wise Community Demographics Site,Civil Society,Village-wise Community Demographics,Kharmang,Gilgit-Baltistan,Booni,Ongoing,2005,662,103,0.75,23.9,Shabnam Gul,+92 379 3037046,35.07639,75.90682
+AKRSP-29,Oshikhandass Village-wise Community Demographics Site,Civil Society,Village-wise Community Demographics,Hunza,Gilgit-Baltistan,Oshikhandass,Completed,2012,1756,431,7.69,13.6,Yasmin Karim,+92 395 6550721,36.39069,74.57753
+AKRSP-30,Gulmit Village-wise Community Demographics Site,Civil Society,Village-wise Community Demographics,Shigar,Gilgit-Baltistan,Gulmit,Completed,2023,1977,326,9.23,18.8,Sultan Ali,+92 396 8454959,35.47172,75.77452
+AKRSP-31,Booni AGEM Grants Site,Civil Society,AGEM Grants,Ghanche,Gilgit-Baltistan,Booni,Planned,2017,2778,560,6.80,37.2,Nasreen Akhtar,+92 377 8486606,35.25548,76.26327
+AKRSP-32,Shigar AGEM Grants Site,Civil Society,AGEM Grants,Ghizer,Gilgit-Baltistan,Shigar,Completed,2023,787,177,10.73,30.7,Rukhsana Begum,+92 341 6145693,36.12282,73.86972
+AKRSP-33,Khaplu AGEM Grants Site,Civil Society,AGEM Grants,Diamer,Gilgit-Baltistan,Khaplu,Completed,2015,178,33,5.68,17.9,Sher Ali,+92 388 8441477,35.53645,74.12343
+AKRSP-34,Bumburet AGEM Grants Site,Civil Society,AGEM Grants,Skardu,Gilgit-Baltistan,Bumburet,Planned,2008,2759,563,8.12,22.4,Sher Ali,+92 347 3707694,35.18495,75.74306
+AKRSP-35,Passu AGEM Grants Site,Civil Society,AGEM Grants,Upper Chitral,Khyber Pakhtunkhwa,Passu,Completed,1999,891,211,9.31,35.6,Fatima Bibi,+92 397 5965303,36.16288,72.17322
+AKRSP-36,Gupis AGEM Grants Site,Civil Society,AGEM Grants,Chitral,Khyber Pakhtunkhwa,Gupis,Ongoing,2002,2695,427,10.56,0.6,Nasreen Akhtar,+92 384 1183445,35.78258,71.83567
+AKRSP-37,Gupis AGEM Grants Site,Civil Society,AGEM Grants,Ghizer,Gilgit-Baltistan,Gupis,Ongoing,2003,1420,203,8.13,24.2,Bibi Hajra,+92 394 8480685,36.10172,73.87529
+AKRSP-38,Haramosh AGEM Grants Site,Civil Society,AGEM Grants,Gilgit,Gilgit-Baltistan,Haramosh,Ongoing,2005,1539,338,9.03,15.9,Ghulam Abbas,+92 341 8252778,35.84249,74.31941
+AKRSP-39,Garam Chashma START Grants Site,Work & Enterprise (W&E),START Grants,Skardu,Gilgit-Baltistan,Garam Chashma,Ongoing,2009,1618,242,9.27,6.3,Amjad Iqbal,+92 380 2574730,35.20208,75.53999
+AKRSP-40,Hopar START Grants Site,Work & Enterprise (W&E),START Grants,Skardu,Gilgit-Baltistan,Hopar,Ongoing,2006,2829,432,10.75,2.2,Amjad Iqbal,+92 389 4800418,35.42798,75.58623
+AKRSP-41,Gojal START Grants Site,Work & Enterprise (W&E),START Grants,Upper Chitral,Khyber Pakhtunkhwa,Gojal,Ongoing,2012,2431,352,2.64,0.8,Karim Shah,+92 398 9697574,36.24788,72.23512
+AKRSP-42,Passu START Grants Site,Work & Enterprise (W&E),START Grants,Upper Chitral,Khyber Pakhtunkhwa,Passu,Completed,1998,949,143,10.48,24.8,Ghulam Abbas,+92 389 2353540,36.35708,72.29663
+AKRSP-43,Sultanabad START Grants Site,Work & Enterprise (W&E),START Grants,Kharmang,Gilgit-Baltistan,Sultanabad,Completed,2022,1315,229,3.21,18.8,Yasmin Karim,+92 350 2917068,35.24894,75.88048
+AKRSP-44,Nomal START Grants Site,Work & Enterprise (W&E),START Grants,Ghizer,Gilgit-Baltistan,Nomal,Completed,2022,2409,383,1.40,13.5,Rukhsana Begum,+92 374 6161360,36.17888,73.75958
+AKRSP-45,Reshun START Grants Site,Work & Enterprise (W&E),START Grants,Gilgit,Gilgit-Baltistan,Reshun,Planned,2019,1460,277,8.15,21.5,Amjad Iqbal,+92 343 8159841,36.02949,74.45305
+AKRSP-46,Booni Apprenticeships Site,Work & Enterprise (W&E),Apprenticeships,Kharmang,Gilgit-Baltistan,Booni,Ongoing,2002,1097,157,10.81,12.6,Fatima Bibi,+92 347 8578364,35.04293,75.85021
+AKRSP-47,Drosh Apprenticeships Site,Work & Enterprise (W&E),Apprenticeships,Nagar,Gilgit-Baltistan,Drosh,Completed,2013,2458,396,6.73,19.0,Bibi Hajra,+92 399 1794050,36.13172,74.8216
+AKRSP-48,Oshikhandass Apprenticeships Site,Work & Enterprise (W&E),Apprenticeships,Astore,Gilgit-Baltistan,Oshikhandass,Planned,2009,716,113,11.01,34.0,Sher Ali,+92 390 8173075,35.38263,74.83623
+AKRSP-49,Gojal Apprenticeships Site,Work & Enterprise (W&E),Apprenticeships,Gilgit,Gilgit-Baltistan,Gojal,Ongoing,2024,907,133,3.88,16.0,Fatima Bibi,+92 390 4556340,35.89728,74.40544
+AKRSP-50,Bagrote Apprenticeships Site,Work & Enterprise (W&E),Apprenticeships,Skardu,Gilgit-Baltistan,Bagrote,Completed,2003,373,66,3.28,11.6,Fatima Bibi,+92 365 8112994,35.20652,75.64618
+AKRSP-51,Jutial Apprenticeships Site,Work & Enterprise (W&E),Apprenticeships,Chitral,Khyber Pakhtunkhwa,Jutial,Completed,2014,1746,289,2.94,9.0,Sultan Ali,+92 396 5669194,35.92642,71.87413
+AKRSP-52,Gojal Apprenticeships Site,Work & Enterprise (W&E),Apprenticeships,Diamer,Gilgit-Baltistan,Gojal,Ongoing,2011,1732,339,4.81,34.4,Rukhsana Begum,+92 342 3604738,35.54842,74.05128
+AKRSP-53,Booni Apprenticeships Site,Work & Enterprise (W&E),Apprenticeships,Kharmang,Gilgit-Baltistan,Booni,Completed,2021,1074,207,1.83,28.8,Bibi Hajra,+92 378 9555987,35.07966,75.99887
+AKRSP-54,Kachura Apprenticeships Site,Work & Enterprise (W&E),Apprenticeships,Diamer,Gilgit-Baltistan,Kachura,Completed,2008,2967,472,3.97,38.0,Sultan Ali,+92 351 4493981,35.53464,74.06162
+AKRSP-55,Phander Internships Site,Work & Enterprise (W&E),Internships,Skardu,Gilgit-Baltistan,Phander,Completed,2000,1694,248,5.29,33.7,Yasmin Karim,+92 392 7110527,35.32213,75.54812
+AKRSP-56,Gojal Internships Site,Work & Enterprise (W&E),Internships,Shigar,Gilgit-Baltistan,Gojal,Completed,2013,771,165,2.06,1.3,Sultan Ali,+92 366 6341939,35.48078,75.7912
+AKRSP-57,Yasin Internships Site,Work & Enterprise (W&E),Internships,Ghanche,Gilgit-Baltistan,Yasin,Ongoing,2000,1821,327,6.32,7.7,Karim Shah,+92 362 3784889,35.16182,76.33754
+AKRSP-58,Booni Internships Site,Work & Enterprise (W&E),Internships,Kharmang,Gilgit-Baltistan,Booni,Planned,2014,2420,401,1.39,25.8,Sher Ali,+92 378 3568825,35.08082,76.01415
+AKRSP-59,Sultanabad Internships Site,Work & Enterprise (W&E),Internships,Gilgit,Gilgit-Baltistan,Sultanabad,Completed,2003,1621,318,3.83,10.9,Karim Shah,+92 360 7731591,35.80889,74.3783
+AKRSP-60,Sost Women-only Markets Site,Work & Enterprise (W&E),Women-only Markets,Upper Chitral,Khyber Pakhtunkhwa,Sost,Completed,2019,2457,377,11.25,7.6,Ghulam Abbas,+92 354 1755720,36.27618,72.34617
+AKRSP-61,Machulo Women-only Markets Site,Work & Enterprise (W&E),Women-only Markets,Ghanche,Gilgit-Baltistan,Machulo,Planned,2015,352,56,0.57,25.6,Rukhsana Begum,+92 373 6609858,35.17303,76.22222
+AKRSP-62,Danyore Women-only Markets Site,Work & Enterprise (W&E),Women-only Markets,Gilgit,Gilgit-Baltistan,Danyore,Ongoing,2018,830,153,4.87,4.6,Yasmin Karim,+92 382 6723090,35.94186,74.2183
+AKRSP-63,Gupis Women-only Markets Site,Work & Enterprise (W&E),Women-only Markets,Astore,Gilgit-Baltistan,Gupis,Ongoing,2020,953,205,4.22,35.7,Ali Madad,+92 348 8769130,35.25985,74.82402
+AKRSP-64,Nomal Women-only Markets Site,Work & Enterprise (W&E),Women-only Markets,Chitral,Khyber Pakhtunkhwa,Nomal,Completed,2003,346,71,8.54,5.2,Rukhsana Begum,+92 347 1995986,35.75295,71.89964
+AKRSP-65,Chaprot Women-only Markets Site,Work & Enterprise (W&E),Women-only Markets,Nagar,Gilgit-Baltistan,Chaprot,Ongoing,2003,2941,566,10.70,8.0,Shabnam Gul,+92 390 6493665,36.22047,74.73921
+AKRSP-66,Nomal IT Hubs / Centres Site,Work & Enterprise (W&E),IT Hubs / Centres,Astore,Gilgit-Baltistan,Nomal,Ongoing,2005,2915,573,12.15,2.7,Yasmin Karim,+92 373 9678582,35.30933,74.89829
+AKRSP-67,Drosh IT Hubs / Centres Site,Work & Enterprise (W&E),IT Hubs / Centres,Gilgit,Gilgit-Baltistan,Drosh,Planned,2016,377,67,10.07,37.9,Bibi Hajra,+92 351 1879324,35.87556,74.38257
+AKRSP-68,Karimabad IT Hubs / Centres Site,Work & Enterprise (W&E),IT Hubs / Centres,Upper Chitral,Khyber Pakhtunkhwa,Karimabad,Completed,2001,1710,308,12.32,1.7,Fatima Bibi,+92 356 5481779,36.0988,72.27075
+AKRSP-69,Eidgah IT Hubs / Centres Site,Work & Enterprise (W&E),IT Hubs / Centres,Ghanche,Gilgit-Baltistan,Eidgah,Ongoing,2022,2680,423,1.47,16.1,Karim Shah,+92 388 1003101,35.26125,76.31559
+AKRSP-70,Chalt IT Hubs / Centres Site,Work & Enterprise (W&E),IT Hubs / Centres,Chitral,Khyber Pakhtunkhwa,Chalt,Ongoing,2001,272,56,7.99,14.8,Nasreen Akhtar,+92 349 1830136,35.96729,71.79633
+AKRSP-71,Mastuj Vocational Trainings Site,Work & Enterprise (W&E),Vocational Trainings,Skardu,Gilgit-Baltistan,Mastuj,Completed,2005,572,95,10.50,23.8,Fatima Bibi,+92 398 8753520,35.21225,75.64414
+AKRSP-72,Bagrote Vocational Trainings Site,Work & Enterprise (W&E),Vocational Trainings,Ghizer,Gilgit-Baltistan,Bagrote,Completed,2023,2521,514,8.72,30.4,Sher Ali,+92 390 6261265,36.10583,73.67538
+AKRSP-73,Aliabad Vocational Trainings Site,Work & Enterprise (W&E),Vocational Trainings,Hunza,Gilgit-Baltistan,Aliabad,Completed,2015,445,97,9.79,32.8,Nasreen Akhtar,+92 362 1516224,36.4077,74.56603
+AKRSP-74,Passu Vocational Trainings Site,Work & Enterprise (W&E),Vocational Trainings,Kharmang,Gilgit-Baltistan,Passu,Ongoing,2013,1515,226,8.80,21.8,Sultan Ali,+92 374 2599074,35.27216,75.76651
+AKRSP-75,Gojal Vocational Trainings Site,Work & Enterprise (W&E),Vocational Trainings,Diamer,Gilgit-Baltistan,Gojal,Completed,2006,2222,406,1.95,31.8,Shabnam Gul,+92 356 4921238,35.45285,74.20825
+AKRSP-76,Booni Vocational Trainings Site,Work & Enterprise (W&E),Vocational Trainings,Nagar,Gilgit-Baltistan,Booni,Completed,2023,1754,308,4.47,3.8,Amjad Iqbal,+92 348 4102642,36.38015,74.73334
+AKRSP-77,Booni Fruit Orchards Site,Agriculture & Food Security,Fruit Orchards,Ghizer,Gilgit-Baltistan,Booni,Completed,2018,2742,446,1.37,28.8,Rukhsana Begum,+92 347 1408124,36.29945,73.65452
+AKRSP-78,Gupis Fruit Orchards Site,Agriculture & Food Security,Fruit Orchards,Diamer,Gilgit-Baltistan,Gupis,Ongoing,2001,177,25,4.54,35.3,Yasmin Karim,+92 357 4877418,35.37442,74.03965
+AKRSP-79,Kachura Fruit Orchards Site,Agriculture & Food Security,Fruit Orchards,Ghizer,Gilgit-Baltistan,Kachura,Ongoing,2016,2744,427,1.45,22.4,Karim Shah,+92 354 8493072,36.03918,73.80734
+AKRSP-80,Chaprot Fruit Orchards Site,Agriculture & Food Security,Fruit Orchards,Nagar,Gilgit-Baltistan,Chaprot,Ongoing,2022,882,195,5.07,35.2,Zainab Khan,+92 348 9928024,36.36099,74.84313
+AKRSP-81,Machulo Fruit Orchards Site,Agriculture & Food Security,Fruit Orchards,Upper Chitral,Khyber Pakhtunkhwa,Machulo,Planned,2022,872,125,5.58,10.2,Zainab Khan,+92 377 4277854,36.1031,72.15473
+AKRSP-82,Phander Fruit Orchards Site,Agriculture & Food Security,Fruit Orchards,Skardu,Gilgit-Baltistan,Phander,Completed,2001,2164,523,0.62,9.3,Nasreen Akhtar,+92 369 5932141,35.41428,75.67318
+AKRSP-83,Bagrote Fruit Orchards Site,Agriculture & Food Security,Fruit Orchards,Chitral,Khyber Pakhtunkhwa,Bagrote,Completed,2005,1974,326,1.26,34.7,Ghulam Abbas,+92 363 2091782,35.71605,71.7406
+AKRSP-84,Gakuch Fruit Orchards Site,Agriculture & Food Security,Fruit Orchards,Astore,Gilgit-Baltistan,Gakuch,Ongoing,2001,104,15,12.01,16.4,Yasmin Karim,+92 376 4472709,35.24335,74.97507
+AKRSP-85,Passu Fruit Orchards Site,Agriculture & Food Security,Fruit Orchards,Skardu,Gilgit-Baltistan,Passu,Completed,2020,1413,217,5.04,11.8,Rukhsana Begum,+92 341 6941849,35.28306,75.63091
+AKRSP-86,Karimabad Land Levelling Projects Site,Agriculture & Food Security,Land Levelling Projects,Ghanche,Gilgit-Baltistan,Karimabad,Ongoing,2016,941,229,7.35,32.1,Zainab Khan,+92 363 3858531,35.27563,76.32238
+AKRSP-87,Sost Land Levelling Projects Site,Agriculture & Food Security,Land Levelling Projects,Diamer,Gilgit-Baltistan,Sost,Planned,2000,2869,458,6.41,23.4,Ghulam Abbas,+92 372 2568635,35.52812,74.05221
+AKRSP-88,Hopar Land Levelling Projects Site,Agriculture & Food Security,Land Levelling Projects,Chitral,Khyber Pakhtunkhwa,Hopar,Ongoing,2019,2391,387,2.02,40.0,Fatima Bibi,+92 391 7033428,35.96935,71.82432
+AKRSP-89,Oshikhandass Land Levelling Projects Site,Agriculture & Food Security,Land Levelling Projects,Ghanche,Gilgit-Baltistan,Oshikhandass,Completed,2005,1064,247,1.22,11.7,Nasreen Akhtar,+92 378 3257826,35.17382,76.27431
+AKRSP-90,Gakuch Land Levelling Projects Site,Agriculture & Food Security,Land Levelling Projects,Hunza,Gilgit-Baltistan,Gakuch,Completed,2006,1874,341,5.07,33.7,Ali Madad,+92 365 9874359,36.34371,74.52781
+AKRSP-91,Jutial Land Levelling Projects Site,Agriculture & Food Security,Land Levelling Projects,Skardu,Gilgit-Baltistan,Jutial,Planned,2014,2072,353,2.23,29.7,Sultan Ali,+92 349 4254893,35.43237,75.57026
+AKRSP-92,Shigar Preservation Trainings Site,Agriculture & Food Security,Preservation Trainings,Nagar,Gilgit-Baltistan,Shigar,Completed,2014,1918,385,9.20,33.8,Ghulam Abbas,+92 345 6614243,36.33666,74.68998
+AKRSP-93,Chalt Preservation Trainings Site,Agriculture & Food Security,Preservation Trainings,Hunza,Gilgit-Baltistan,Chalt,Completed,2011,1508,255,11.99,2.1,Bibi Hajra,+92 381 5203600,36.35127,74.5678
+AKRSP-94,Shigar Preservation Trainings Site,Agriculture & Food Security,Preservation Trainings,Chitral,Khyber Pakhtunkhwa,Shigar,Ongoing,2001,2642,417,12.14,25.3,Sher Ali,+92 342 5944809,35.75483,71.68028
+AKRSP-95,Khaplu Preservation Trainings Site,Agriculture & Food Security,Preservation Trainings,Astore,Gilgit-Baltistan,Khaplu,Completed,2020,840,120,10.54,6.2,Rukhsana Begum,+92 359 2354777,35.43102,74.8308
+AKRSP-96,Booni Preservation Trainings Site,Agriculture & Food Security,Preservation Trainings,Diamer,Gilgit-Baltistan,Booni,Planned,2009,1599,353,4.43,7.2,Sultan Ali,+92 360 1121157,35.46726,73.97748
+AKRSP-97,Nomal Preservation Trainings Site,Agriculture & Food Security,Preservation Trainings,Ghanche,Gilgit-Baltistan,Nomal,Completed,2024,3002,706,1.19,10.6,Amjad Iqbal,+92 373 9557057,35.25991,76.19569
+AKRSP-98,Drosh Preservation Trainings Site,Agriculture & Food Security,Preservation Trainings,Diamer,Gilgit-Baltistan,Drosh,Completed,2019,2812,506,2.59,36.0,Nasreen Akhtar,+92 380 7769585,35.54495,74.06336
+AKRSP-99,Shigar Preservation Trainings Site,Agriculture & Food Security,Preservation Trainings,Shigar,Gilgit-Baltistan,Shigar,Planned,2002,2911,418,1.67,4.3,Ali Madad,+92 381 5806382,35.35209,75.66199
+AKRSP-100,Chalt Preservation Trainings Site,Agriculture & Food Security,Preservation Trainings,Ghizer,Gilgit-Baltistan,Chalt,Completed,2000,1345,256,0.45,37.4,Didar Hussain,+92 344 5417335,36.2059,73.69256
+AKRSP-101,Gupis Passive Solar Green Houses Site,Agriculture & Food Security,Passive Solar Green Houses (PSGH),Kharmang,Gilgit-Baltistan,Gupis,Ongoing,2016,2154,397,1.41,31.2,Didar Hussain,+92 385 9247009,35.02935,76.00626
+AKRSP-102,Nomal Passive Solar Green Houses Site,Agriculture & Food Security,Passive Solar Green Houses (PSGH),Chitral,Khyber Pakhtunkhwa,Nomal,Ongoing,2019,763,186,11.86,12.3,Sultan Ali,+92 345 9831778,35.77021,71.66828
+AKRSP-103,Yasin Passive Solar Green Houses Site,Agriculture & Food Security,Passive Solar Green Houses (PSGH),Hunza,Gilgit-Baltistan,Yasin,Completed,2013,2206,337,11.72,23.2,Didar Hussain,+92 381 2065675,36.41175,74.67852
+AKRSP-104,Chalt Passive Solar Green Houses Site,Agriculture & Food Security,Passive Solar Green Houses (PSGH),Gilgit,Gilgit-Baltistan,Chalt,Completed,2022,1227,185,7.22,37.7,Zainab Khan,+92 357 7722872,35.87541,74.42469
+AKRSP-105,Yasin Passive Solar Green Houses Site,Agriculture & Food Security,Passive Solar Green Houses (PSGH),Astore,Gilgit-Baltistan,Yasin,Completed,1999,1998,352,2.24,18.1,Yasmin Karim,+92 354 2317697,35.50226,74.97229
+AKRSP-106,Mastuj Passive Solar Green Houses Site,Agriculture & Food Security,Passive Solar Green Houses (PSGH),Upper Chitral,Khyber Pakhtunkhwa,Mastuj,Completed,2018,1034,231,1.32,22.9,Ali Madad,+92 355 2306435,36.14371,72.19544
+AKRSP-107,Haramosh Passive Solar Green Houses Site,Agriculture & Food Security,Passive Solar Green Houses (PSGH),Ghizer,Gilgit-Baltistan,Haramosh,Completed,2016,275,44,6.05,22.8,Sher Ali,+92 348 2511682,36.1459,73.83331
+AKRSP-108,Booni Passive Solar Green Houses Site,Agriculture & Food Security,Passive Solar Green Houses (PSGH),Gilgit,Gilgit-Baltistan,Booni,Completed,2005,1984,418,7.96,20.0,Fatima Bibi,+92 391 5508997,35.841,74.26768
+AKRSP-109,Yasin Animal Sheds Site,Agriculture & Food Security,Animal Sheds,Diamer,Gilgit-Baltistan,Yasin,Ongoing,2022,1017,200,9.07,38.2,Ali Madad,+92 376 5708203,35.47612,74.11444
+AKRSP-110,Oshikhandass Animal Sheds Site,Agriculture & Food Security,Animal Sheds,Diamer,Gilgit-Baltistan,Oshikhandass,Completed,2005,1819,368,1.51,10.9,Didar Hussain,+92 349 3502932,35.42157,73.99199
+AKRSP-111,Machulo Animal Sheds Site,Agriculture & Food Security,Animal Sheds,Skardu,Gilgit-Baltistan,Machulo,Completed,2012,2075,463,9.34,27.6,Didar Hussain,+92 366 4515294,35.28435,75.50316
+AKRSP-112,Karimabad Animal Sheds Site,Agriculture & Food Security,Animal Sheds,Shigar,Gilgit-Baltistan,Karimabad,Planned,2005,2358,474,11.57,22.3,Amjad Iqbal,+92 389 8670222,35.52294,75.64773
+AKRSP-113,Oshikhandass Animal Sheds Site,Agriculture & Food Security,Animal Sheds,Ghanche,Gilgit-Baltistan,Oshikhandass,Ongoing,2003,745,131,7.00,26.6,Didar Hussain,+92 394 2725343,35.27661,76.35266
+AKRSP-114,Shigar Animal Sheds Site,Agriculture & Food Security,Animal Sheds,Hunza,Gilgit-Baltistan,Shigar,Completed,2022,654,124,11.36,15.2,Bibi Hajra,+92 368 8219158,36.32391,74.75447
+AKRSP-115,Oshikhandass Micro Hydro Power Plants Site,Climate Resilience,Micro Hydro Power Plants (MHPs),Ghizer,Gilgit-Baltistan,Oshikhandass,Completed,2023,1452,234,0.56,7.4,Karim Shah,+92 363 5798327,36.18867,73.64993
+AKRSP-116,Bumburet Micro Hydro Power Plants Site,Climate Resilience,Micro Hydro Power Plants (MHPs),Ghizer,Gilgit-Baltistan,Bumburet,Planned,2003,344,53,10.96,1.1,Bibi Hajra,+92 374 9093691,36.22827,73.67239
+AKRSP-117,Drosh Micro Hydro Power Plants Site,Climate Resilience,Micro Hydro Power Plants (MHPs),Hunza,Gilgit-Baltistan,Drosh,Ongoing,2001,2423,542,2.48,27.4,Fatima Bibi,+92 373 6130824,36.28618,74.63811
+AKRSP-118,Jutial Micro Hydro Power Plants Site,Climate Resilience,Micro Hydro Power Plants (MHPs),Skardu,Gilgit-Baltistan,Jutial,Ongoing,2002,1338,198,4.15,28.0,Sher Ali,+92 347 1966710,35.22512,75.58331
+AKRSP-119,Sultanabad Micro Hydro Power Plants Site,Climate Resilience,Micro Hydro Power Plants (MHPs),Diamer,Gilgit-Baltistan,Sultanabad,Planned,2018,1497,317,6.24,9.6,Ghulam Abbas,+92 341 1783180,35.51761,74.029
+AKRSP-120,Sultanabad Micro Hydro Power Plants Site,Climate Resilience,Micro Hydro Power Plants (MHPs),Skardu,Gilgit-Baltistan,Sultanabad,Completed,2010,1107,176,4.41,23.7,Sultan Ali,+92 341 4255445,35.3136,75.69421
+AKRSP-121,Eidgah Micro Hydro Power Plants Site,Climate Resilience,Micro Hydro Power Plants (MHPs),Diamer,Gilgit-Baltistan,Eidgah,Completed,2016,2529,529,10.69,25.1,Sher Ali,+92 365 2541578,35.3671,74.10058
+AKRSP-122,Aliabad Micro Hydro Power Plants Site,Climate Resilience,Micro Hydro Power Plants (MHPs),Gilgit,Gilgit-Baltistan,Aliabad,Completed,2000,1533,248,3.52,1.0,Bibi Hajra,+92 364 2022876,36.01287,74.38125
+AKRSP-123,Gupis Micro Hydro Power Plants Site,Climate Resilience,Micro Hydro Power Plants (MHPs),Ghanche,Gilgit-Baltistan,Gupis,Completed,2010,2200,419,3.92,15.7,Zainab Khan,+92 373 4898243,35.01386,76.37578
+AKRSP-124,Oshikhandass Bridges Site,Climate Resilience,Bridges,Nagar,Gilgit-Baltistan,Oshikhandass,Completed,2019,673,98,1.88,12.4,Sultan Ali,+92 350 9480908,36.1628,74.79006
+AKRSP-125,Haramosh Bridges Site,Climate Resilience,Bridges,Ghanche,Gilgit-Baltistan,Haramosh,Completed,2019,1482,221,6.30,21.7,Sultan Ali,+92 366 4092347,35.19551,76.29019
+AKRSP-126,Chalt Bridges Site,Climate Resilience,Bridges,Shigar,Gilgit-Baltistan,Chalt,Completed,2011,1130,225,1.01,22.7,Karim Shah,+92 357 8747918,35.48039,75.66085
+AKRSP-127,Gojal Bridges Site,Climate Resilience,Bridges,Astore,Gilgit-Baltistan,Gojal,Planned,1999,2849,423,8.28,12.4,Didar Hussain,+92 358 8073014,35.25519,74.73359
+AKRSP-128,Yasin Bridges Site,Climate Resilience,Bridges,Shigar,Gilgit-Baltistan,Yasin,Completed,2006,2882,583,4.59,35.7,Rukhsana Begum,+92 393 3242540,35.56367,75.60271
+AKRSP-129,Minapin Bridges Site,Climate Resilience,Bridges,Gilgit,Gilgit-Baltistan,Minapin,Ongoing,2020,1822,301,9.79,25.5,Sher Ali,+92 384 4309691,36.05098,74.23292
+AKRSP-130,Nomal Bridges Site,Climate Resilience,Bridges,Chitral,Khyber Pakhtunkhwa,Nomal,Completed,2001,226,50,5.97,1.6,Shabnam Gul,+92 369 6825519,35.86756,71.66608
+AKRSP-131,Aliabad Bridges Site,Climate Resilience,Bridges,Upper Chitral,Khyber Pakhtunkhwa,Aliabad,Planned,2004,746,124,7.43,4.6,Sultan Ali,+92 355 3417222,36.23186,72.28159
+AKRSP-132,Hopar Irrigation Channels Site,Climate Resilience,Irrigation Channels,Ghanche,Gilgit-Baltistan,Hopar,Completed,2024,143,23,0.79,12.5,Fatima Bibi,+92 374 7392588,35.21517,76.26641
+AKRSP-133,Minapin Irrigation Channels Site,Climate Resilience,Irrigation Channels,Gilgit,Gilgit-Baltistan,Minapin,Completed,2003,1607,293,7.51,10.1,Ghulam Abbas,+92 348 9729466,35.94335,74.43912
+AKRSP-134,Sultanabad Irrigation Channels Site,Climate Resilience,Irrigation Channels,Diamer,Gilgit-Baltistan,Sultanabad,Planned,2014,2339,408,5.26,13.8,Fatima Bibi,+92 344 8944740,35.33343,74.2193
+AKRSP-135,Nomal Irrigation Channels Site,Climate Resilience,Irrigation Channels,Shigar,Gilgit-Baltistan,Nomal,Ongoing,2010,1211,173,9.62,39.9,Yasmin Karim,+92 395 8050808,35.41189,75.68929
+AKRSP-136,Sost Irrigation Channels Site,Climate Resilience,Irrigation Channels,Kharmang,Gilgit-Baltistan,Sost,Ongoing,2008,2844,703,8.55,9.2,Nasreen Akhtar,+92 383 1446808,35.14323,75.82259
+AKRSP-137,Reshun Irrigation Channels Site,Climate Resilience,Irrigation Channels,Gilgit,Gilgit-Baltistan,Reshun,Ongoing,2005,840,132,2.79,2.7,Rukhsana Begum,+92 345 3461689,35.93441,74.42266
+AKRSP-138,Khaplu Irrigation Channels Site,Climate Resilience,Irrigation Channels,Hunza,Gilgit-Baltistan,Khaplu,Planned,2003,2093,473,11.60,13.9,Sher Ali,+92 385 8371482,36.19895,74.51001
+AKRSP-139,Haramosh Irrigation Channels Site,Climate Resilience,Irrigation Channels,Skardu,Gilgit-Baltistan,Haramosh,Completed,2004,253,40,1.28,8.8,Ali Madad,+92 349 6345268,35.19303,75.61693
+AKRSP-140,Kachura Solar Lift Irrigation Site,Climate Resilience,Solar Lift Irrigation,Hunza,Gilgit-Baltistan,Kachura,Ongoing,2003,580,95,10.76,16.8,Karim Shah,+92 367 1831452,36.32317,74.59988
+AKRSP-141,Mastuj Solar Lift Irrigation Site,Climate Resilience,Solar Lift Irrigation,Shigar,Gilgit-Baltistan,Mastuj,Planned,2013,408,99,7.51,29.7,Ali Madad,+92 392 3842706,35.41223,75.641
+AKRSP-142,Minapin Solar Lift Irrigation Site,Climate Resilience,Solar Lift Irrigation,Shigar,Gilgit-Baltistan,Minapin,Ongoing,2022,511,81,7.82,20.7,Ghulam Abbas,+92 391 2995138,35.34768,75.73879
+AKRSP-143,Oshikhandass Solar Lift Irrigation Site,Climate Resilience,Solar Lift Irrigation,Nagar,Gilgit-Baltistan,Oshikhandass,Completed,2001,193,32,7.16,11.4,Amjad Iqbal,+92 367 2115313,36.17276,74.74431
+AKRSP-144,Gulmit Solar Lift Irrigation Site,Climate Resilience,Solar Lift Irrigation,Diamer,Gilgit-Baltistan,Gulmit,Completed,1999,329,49,7.48,33.4,Fatima Bibi,+92 353 3462012,35.47252,74.08681
+AKRSP-145,Bumburet Plantation Site,Climate Resilience,Plantation,Nagar,Gilgit-Baltistan,Bumburet,Ongoing,2025,1603,280,1.98,33.0,Ali Madad,+92 361 4278687,36.27252,74.70837
+AKRSP-146,Minapin Plantation Site,Climate Resilience,Plantation,Skardu,Gilgit-Baltistan,Minapin,Completed,2009,2503,526,0.94,2.7,Ghulam Abbas,+92 399 7564168,35.4359,75.56976
+AKRSP-147,Drosh Plantation Site,Climate Resilience,Plantation,Astore,Gilgit-Baltistan,Drosh,Completed,2011,2445,383,9.34,24.9,Bibi Hajra,+92 369 9027557,35.26547,74.84697
+AKRSP-148,Kachura Plantation Site,Climate Resilience,Plantation,Skardu,Gilgit-Baltistan,Kachura,Planned,2025,661,151,12.18,31.7,Karim Shah,+92 381 1547600,35.43046,75.7626
+AKRSP-149,Hopar Plantation Site,Climate Resilience,Plantation,Astore,Gilgit-Baltistan,Hopar,Completed,2011,1690,416,7.60,39.0,Rukhsana Begum,+92 347 9430790,35.49361,74.71017
+AKRSP-150,Nomal Plantation Site,Climate Resilience,Plantation,Diamer,Gilgit-Baltistan,Nomal,Completed,2011,2618,404,10.74,5.7,Ghulam Abbas,+92 358 4993061,35.37236,74.0376
+AKRSP-151,Machulo Plantation Site,Climate Resilience,Plantation,Ghizer,Gilgit-Baltistan,Machulo,Completed,2015,2043,300,8.62,20.8,Sultan Ali,+92 362 3225782,36.29897,73.85521
+AKRSP-152,Khaplu Plantation Site,Climate Resilience,Plantation,Skardu,Gilgit-Baltistan,Khaplu,Ongoing,2011,1052,165,4.14,33.1,Amjad Iqbal,+92 351 5390409,35.15965,75.59561
+AKRSP-153,Yasin Plantation Site,Climate Resilience,Plantation,Skardu,Gilgit-Baltistan,Yasin,Completed,2020,194,30,11.50,6.0,Didar Hussain,+92 373 4138080,35.28476,75.61665
+AKRSP-154,Aliabad Plantation Site,Climate Resilience,Plantation,Astore,Gilgit-Baltistan,Aliabad,Ongoing,2014,711,107,11.85,3.7,Sultan Ali,+92 371 2573979,35.46214,74.94337
+AKRSP-155,Bagrote Plantation Site,Climate Resilience,Plantation,Gilgit,Gilgit-Baltistan,Bagrote,Completed,2004,2618,601,6.80,30.0,Sultan Ali,+92 343 4441880,35.89161,74.24273
+AKRSP-156,Passu Plantation Site,Climate Resilience,Plantation,Upper Chitral,Khyber Pakhtunkhwa,Passu,Completed,2024,2645,626,2.18,8.1,Yasmin Karim,+92 350 5309120,36.21837,72.0995
+AKRSP-157,Bumburet Plantation Site,Climate Resilience,Plantation,Skardu,Gilgit-Baltistan,Bumburet,Completed,2002,2691,438,10.56,6.2,Didar Hussain,+92 374 2307615,35.34641,75.68001
+AKRSP-158,Machulo Plantation Site,Climate Resilience,Plantation,Skardu,Gilgit-Baltistan,Machulo,Completed,2004,2873,478,11.49,4.2,Zainab Khan,+92 351 6119565,35.39803,75.70279
+AKRSP-159,Bumburet Link Roads Site,Climate Resilience,Link Roads,Upper Chitral,Khyber Pakhtunkhwa,Bumburet,Completed,2016,730,137,11.72,12.7,Amjad Iqbal,+92 370 8663803,36.25814,72.33405
+AKRSP-160,Chaprot Link Roads Site,Climate Resilience,Link Roads,Chitral,Khyber Pakhtunkhwa,Chaprot,Completed,2015,719,151,12.06,18.2,Yasmin Karim,+92 357 2054322,35.84794,71.69933
+AKRSP-161,Bumburet Link Roads Site,Climate Resilience,Link Roads,Nagar,Gilgit-Baltistan,Bumburet,Completed,2000,2981,480,2.74,28.7,Nasreen Akhtar,+92 382 5041186,36.14515,74.62439
+AKRSP-162,Hopar Link Roads Site,Climate Resilience,Link Roads,Ghizer,Gilgit-Baltistan,Hopar,Completed,2015,1852,279,8.52,12.8,Didar Hussain,+92 375 6592097,36.28012,73.63273
+AKRSP-163,Mastuj Link Roads Site,Climate Resilience,Link Roads,Shigar,Gilgit-Baltistan,Mastuj,Completed,2015,50,12,8.24,7.0,Bibi Hajra,+92 393 6333584,35.40049,75.64528
+AKRSP-164,Booni Link Roads Site,Climate Resilience,Link Roads,Chitral,Khyber Pakhtunkhwa,Booni,Ongoing,2004,573,109,7.39,19.0,Amjad Iqbal,+92 344 8716246,35.82299,71.81558
+AKRSP-165,Gulmit Adolescent Friendly Centres Site,Health & Nutrition,Adolescent Friendly Centres (AFCs),Hunza,Gilgit-Baltistan,Gulmit,Ongoing,2023,1013,155,0.80,18.2,Bibi Hajra,+92 361 4864893,36.21847,74.55464
+AKRSP-166,Passu Adolescent Friendly Centres Site,Health & Nutrition,Adolescent Friendly Centres (AFCs),Skardu,Gilgit-Baltistan,Passu,Completed,2024,2555,576,1.70,22.0,Bibi Hajra,+92 357 7160180,35.25141,75.49917
+AKRSP-167,Yasin Adolescent Friendly Centres Site,Health & Nutrition,Adolescent Friendly Centres (AFCs),Upper Chitral,Khyber Pakhtunkhwa,Yasin,Completed,2014,1073,209,1.23,6.4,Amjad Iqbal,+92 385 8531495,36.27175,72.20582
+AKRSP-168,Reshun Adolescent Friendly Centres Site,Health & Nutrition,Adolescent Friendly Centres (AFCs),Gilgit,Gilgit-Baltistan,Reshun,Ongoing,2000,2733,405,6.95,26.4,Sultan Ali,+92 349 5025720,36.0268,74.19079
+AKRSP-169,Minapin Adolescent Friendly Centres Site,Health & Nutrition,Adolescent Friendly Centres (AFCs),Diamer,Gilgit-Baltistan,Minapin,Ongoing,2002,1460,246,9.96,9.4,Yasmin Karim,+92 375 8356251,35.32262,74.16637
+AKRSP-170,Bagrote Adolescent Friendly Centres Site,Health & Nutrition,Adolescent Friendly Centres (AFCs),Upper Chitral,Khyber Pakhtunkhwa,Bagrote,Completed,2019,301,47,12.36,30.9,Shabnam Gul,+92 389 8332787,36.27361,72.30748
+AKRSP-171,Haramosh SIP Schools Site,Education,SIP Schools,Skardu,Gilgit-Baltistan,Haramosh,Completed,2018,808,128,4.78,2.4,Ghulam Abbas,+92 388 3540878,35.29636,75.71156
+AKRSP-172,Booni SIP Schools Site,Education,SIP Schools,Kharmang,Gilgit-Baltistan,Booni,Completed,2013,638,158,9.70,26.8,Bibi Hajra,+92 340 6045710,35.27567,75.856
+AKRSP-173,Danyore SIP Schools Site,Education,SIP Schools,Shigar,Gilgit-Baltistan,Danyore,Ongoing,2013,671,136,2.03,29.7,Karim Shah,+92 359 2037513,35.46882,75.83277
+AKRSP-174,Booni SIP Schools Site,Education,SIP Schools,Shigar,Gilgit-Baltistan,Booni,Completed,2012,722,105,6.16,5.0,Didar Hussain,+92 360 3247403,35.38316,75.72169
+AKRSP-175,Bagrote SIP Schools Site,Education,SIP Schools,Kharmang,Gilgit-Baltistan,Bagrote,Planned,2017,494,76,3.51,16.9,Ghulam Abbas,+92 360 5675778,35.10945,75.87776
+AKRSP-176,Drosh SIP Schools Site,Education,SIP Schools,Diamer,Gilgit-Baltistan,Drosh,Completed,1998,2009,297,8.96,19.9,Fatima Bibi,+92 384 8687176,35.46616,74.16079
+AKRSP-177,Gupis Capacity Building Trainings of Teachers Site,Education,Capacity Building Trainings of Teachers,Shigar,Gilgit-Baltistan,Gupis,Ongoing,2018,375,64,1.91,6.8,Karim Shah,+92 387 3012555,35.45633,75.84971
+AKRSP-178,Bagrote Capacity Building Trainings of Teachers Site,Education,Capacity Building Trainings of Teachers,Hunza,Gilgit-Baltistan,Bagrote,Completed,2003,545,89,5.75,34.7,Yasmin Karim,+92 398 8402943,36.20976,74.64805
+AKRSP-179,Eidgah Capacity Building Trainings of Teachers Site,Education,Capacity Building Trainings of Teachers,Shigar,Gilgit-Baltistan,Eidgah,Completed,2003,1110,170,10.20,29.5,Yasmin Karim,+92 394 7118348,35.45297,75.705
+AKRSP-180,Nomal Capacity Building Trainings of Teachers Site,Education,Capacity Building Trainings of Teachers,Ghanche,Gilgit-Baltistan,Nomal,Completed,2014,2241,418,4.53,12.9,Nasreen Akhtar,+92 375 9718545,35.26172,76.25334
+AKRSP-181,Machulo Capacity Building Trainings of Teachers Site,Education,Capacity Building Trainings of Teachers,Astore,Gilgit-Baltistan,Machulo,Completed,2020,2191,487,2.11,5.0,Ghulam Abbas,+92 390 7585069,35.39308,74.84993
+AKRSP-182,Gupis Capacity Building Trainings of Teachers Site,Education,Capacity Building Trainings of Teachers,Gilgit,Gilgit-Baltistan,Gupis,Planned,2007,2637,408,10.90,33.5,Fatima Bibi,+92 375 3923093,36.02166,74.28898
+AKRSP-183,Sost ECD Centres Site,Early Childhood Development,ECD Centres,Astore,Gilgit-Baltistan,Sost,Completed,2014,1580,257,5.39,2.2,Bibi Hajra,+92 343 6000320,35.48468,74.73923
+AKRSP-184,Danyore ECD Centres Site,Early Childhood Development,ECD Centres,Ghizer,Gilgit-Baltistan,Danyore,Completed,2009,725,140,7.19,13.0,Sher Ali,+92 385 1110571,36.30006,73.73922
+AKRSP-185,Bagrote ECD Centres Site,Early Childhood Development,ECD Centres,Shigar,Gilgit-Baltistan,Bagrote,Completed,2015,1017,161,9.26,8.5,Bibi Hajra,+92 381 2380031,35.43923,75.82016
+AKRSP-186,Bumburet ECD Centres Site,Early Childhood Development,ECD Centres,Nagar,Gilgit-Baltistan,Bumburet,Completed,2000,864,131,9.66,33.6,Amjad Iqbal,+92 388 1627363,36.27761,74.74924
+AKRSP-187,Gupis ECD Centres Site,Early Childhood Development,ECD Centres,Skardu,Gilgit-Baltistan,Gupis,Completed,2011,2717,497,1.31,22.2,Ali Madad,+92 367 1332944,35.19717,75.49943
