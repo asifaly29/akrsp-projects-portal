@@ -82,18 +82,26 @@
 
 /* AKRSP map marker styles */
 .akrsp-divicon { background: transparent !important; border: none !important; }
-.akrsp-marker { position: relative; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; }
-.akrsp-marker-dot {
-  width: 14px; height: 14px; border-radius: 50%;
-  border: 2px solid #fff; box-shadow: 0 1px 5px rgba(0,0,0,.45);
-  z-index: 2; transition: width .15s, height .15s;
+.akrsp-marker { position: relative; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; }
+.akrsp-marker-icon {
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 2px solid #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,.45);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 2; transition: all .15s ease-out;
 }
-.akrsp-marker-selected .akrsp-marker-dot {
-  width: 20px; height: 20px; border-color: #C9A24B;
-  box-shadow: 0 0 0 3px rgba(201,162,75,.45), 0 2px 8px rgba(0,0,0,.5);
+.akrsp-marker-selected .akrsp-marker-icon {
+  width: 30px; height: 30px; border-color: #C9A24B;
+  box-shadow: 0 0 0 4px rgba(201,162,75,.45), 0 3px 10px rgba(0,0,0,.6);
+}
+.akrsp-bridge-badge {
+  position: absolute; top: -4px; right: -4px; z-index: 5;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: #0F172A; border: 1.5px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.5);
+  display: flex; align-items: center; justify-content: center;
 }
 .akrsp-pulse-ring {
-  position: absolute; width: 14px; height: 14px; border-radius: 50%;
+  position: absolute; width: 24px; height: 24px; border-radius: 50%;
   opacity: .65; z-index: 1; animation: akrsp-pulse 1.8s ease-out infinite;
 }
 @keyframes akrsp-pulse {

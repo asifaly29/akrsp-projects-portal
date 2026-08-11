@@ -97,6 +97,7 @@ export const DISTRICT_BOUNDARIES = {
 
 export const GB_CENTER = [35.6, 75.0];
 export const GB_ZOOM = 7;
+export const PROJECT_MAX_ZOOM = 14;
 
 export const getThematic = (id) => THEMATIC_AREAS.find(t => t.id === id) || THEMATIC_AREAS[0];
 export const getStatus = (id) => STATUS_OPTIONS.find(s => s.id === id) || STATUS_OPTIONS[0];
@@ -108,3 +109,46 @@ export const MAP_LAYERS = [
   { id: 'satellite', name: 'Satellite Hybrid', url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', attribution: 'Esri', maxZoom: 18 },
   { id: 'dark', name: 'Dark GIS Topo', url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', attribution: 'CARTO', maxZoom: 19 },
 ];
+
+export const ZONE_ENABLED_THEMATIC_AREAS = ['climate'];
+export const isZoneDrawingEnabled = (thematicArea) => ZONE_ENABLED_THEMATIC_AREAS.includes(thematicArea);
+
+// Map markers SVG icon generator per thematic area
+export const THEMATIC_SVGS = {
+  agriculture: `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c0-4.4 3.6-8 8-8v-2c-5.5 0-10 4.5-10 10Z"/><path d="M14 20c0-4.4-3.6-8-8-8v-2c5.5 0 10 4.5 10 10Z"/><path d="M12 20v-8"/></svg>`,
+  civil_society: `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+  climate: `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.4 19 2c1 2 2 4.1 2 9 0 4.9-4 9-9 9Z"/><path d="M11 20v-5"/></svg>`,
+  ecd: `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`,
+  education: `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,
+  health: `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 9v6M9 12h6"/></svg>`,
+  enterprise: `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`,
+};
+
+export const BRIDGE_SVG = `<svg viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4v4M11 18v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4v4M2 18h20M7 10v8M17 10v8"/></svg>`;
+
+export function calculatePolygonAreaSqm(coords) {
+  if (!coords || coords.length < 3) return 0;
+  const RAD = Math.PI / 180;
+  const R = 6378137; // WGS84 Earth radius in meters
+  let area = 0;
+  for (let i = 0; i < coords.length; i++) {
+    const j = (i + 1) % coords.length;
+    const lat1 = coords[i][0] * RAD;
+    const lng1 = coords[i][1] * RAD;
+    const lat2 = coords[j][0] * RAD;
+    const lng2 = coords[j][1] * RAD;
+    area += (lng2 - lng1) * (2 + Math.sin(lat1) + Math.sin(lat2));
+  }
+  area = Math.abs((area * R * R) / 2);
+  return Math.round(area * 100) / 100;
+}
+
+export function formatArea(sqm) {
+  if (!sqm || sqm <= 0) return '0 m²';
+  const m2Str = Math.round(sqm).toLocaleString() + ' m²';
+  if (sqm >= 10000) {
+    const sqkm = (sqm / 1000000).toFixed(2);
+    return `${m2Str} (${sqkm} km²)`;
+  }
+  return m2Str;
+}

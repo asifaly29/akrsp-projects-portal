@@ -5,9 +5,15 @@ const EMPTY = { search: '', thematic: 'all', district: 'all', status: 'all', yea
 
 export function FilterProvider({ children }) {
   const [filters, setFilters] = useState(EMPTY);
+  const [resetSignal, setResetSignal] = useState(0);
+
   const set = (key, value) => setFilters(prev => ({ ...prev, [key]: value }));
-  const reset = () => setFilters(EMPTY);
-  const value = useMemo(() => ({ filters, setFilters, set, reset }), [filters]);
+  const reset = () => {
+    setFilters(EMPTY);
+    setResetSignal(s => s + 1);
+  };
+
+  const value = useMemo(() => ({ filters, setFilters, set, reset, resetSignal }), [filters, resetSignal]);
   return <FilterContext.Provider value={value}>{children}</FilterContext.Provider>;
 }
 

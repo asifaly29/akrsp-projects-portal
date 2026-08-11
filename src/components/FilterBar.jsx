@@ -1,19 +1,36 @@
-import React from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useFilters } from '@/lib/FilterContext';
 import { THEMATIC_AREAS, STATUS_OPTIONS, DISTRICTS } from '@/lib/constants';
 import { useAppAuth } from '@/lib/AppAuth';
-import { years } from '@/lib/dataService';
-import { Search, X } from 'lucide-react';
+import { years, projects, places } from '@/lib/dataService';
+import { Search, X, MapPin, Landmark } from 'lucide-react';
 
-export default function FilterBar({ showSearch = true }) {
+export default function FilterBar({ showSearch = true, onSuggestionSelect }) {
   const { filters, set, reset } = useFilters();
   const { user } = useAppAuth();
   const districtOptions = user?.role === 'gm'
-    ? DISTRICTS.filter(d => d.region === user.region)
+    ? DISTRICTS.filter(d => (user.districts || []).includes(d.id))
     : DISTRICTS;
   const yrs = years(user);
+  const [suggestions, setSuggestions] = useState([]);
 
   const select = 'h-9 rounded-lg border border-border bg-white px-2.5 text-sm text-akrsp-deep focus:outline-none focus:ring-2 focus:ring-akrsp-deep/20';
+
+  const draftQuery = filters.search || '';
+
+  useEffect(() => {
+    const q = draftQuery.trim().toLowerCase();
+    if (!q) { setSuggestions([]); return; }
+
+    const projectMatches = projects.list({}, user).filter(p => {
+      return p.title.toLowerCase().includes(q) || p.village.toLowerCase().includes(q);
+    }).slice(0, 6).map(p => ({ type: 'project', label: p.title, meta: p.village, data: p }));
+
+    const placeMatches = places.search(q).slice(0, 6).map(p => ({ type: 'place', label: p.name, meta: 'Settlement', data: p }));
+
+    const combined = [...projectMatches, ...placeMatches];
+    setSuggestions(combined);
+  }, [draftQuery, user]);
 
   return (
     <div className="flex flex-wrap items-center gap-2 bg-white rounded-xl border border-border p-2.5 shadow-sm">
@@ -26,6 +43,32 @@ export default function FilterBar({ showSearch = true }) {
             placeholder="Search projects or villages…"
             className="w-full h-9 pl-8 pr-3 rounded-lg border border-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-akrsp-deep/20"
           />
+          {suggestions.length > 0 && (
+            <div className="absolute left-0 right-0 top-[calc(100%+4px)] z-[1200] bg-white border border-border rounded-xl shadow-2xl overflow-hidden">
+              {suggestions.map((s, index) => (
+                <button key={`${s.type}-${s.label}-${index}`} type="button" className="w-full text-left px-3 py-2 hover:bg-stone-50 flex items-center justify-between border-b border-stone-100 last:border-none" onClick={() => {
+                  if (s.type === 'project') {
+                    set('search', s.label);
+                    if (onSuggestionSelect) onSuggestionSelect(s.data, 'project');
+                  } else {
+                    set('search', s.label);
+                    if (onSuggestionSelect) onSuggestionSelect(s.data, 'place');
+                  }
+                  setSuggestions([]);
+                }}>
+                  <span className="flex items-center gap-2">
+                    <span className="rounded-full bg-akrsp-light px-1.5 py-0.5 text-[9px] font-bold text-akrsp-deep border border-akrsp-gold">
+                      {s.type === 'project' ? 'Project' : 'Place'}
+                    </span>
+                    <span className="text-xs font-medium text-akrsp-deep">{s.label}</span>
+                  </span>
+                  <span className="text-[10px] text-stone-500">
+                    {s.type === 'project' ? <span className="flex items-center gap-1"><MapPin size={11}/> {s.data.district}</span> : <span className="flex items-center gap-1"><Landmark size={11}/> {s.meta}</span>}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       )}
       <select className={select} value={filters.thematic} onChange={e => set('thematic', e.target.value)}>

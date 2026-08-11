@@ -1,17 +1,60 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useAppAuth } from '@/lib/AppAuth';
-import { projects } from '@/lib/dataService';
-import { THEMATIC_AREAS, STATUS_OPTIONS, DISTRICTS, PIPELINE_STAGES } from '@/lib/constants';
-import { MapContainer, TileLayer, Marker, useMapEvents } from 'react-leaflet';
+import { projects, lso_offices } from '@/lib/dataService';
+import {
+  THEMATIC_AREAS,
+  STATUS_OPTIONS,
+  DISTRICTS,
+  PIPELINE_STAGES,
+  MAP_LAYERS,
+  isZoneDrawingEnabled,
+  calculatePolygonAreaSqm,
+  formatArea,
+} from '@/lib/constants';
+import { MapContainer, TileLayer, Marker, Polygon, Polyline, useMap, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { Save, MapPin, X, Plus, CheckCircle2 } from 'lucide-react';
+import { Save, MapPin, X, Plus, CheckCircle2, RotateCcw, Edit2, Trash2 } from 'lucide-react';
 
 const pickIcon = L.divIcon({ html: '<div class="akrsp-marker"><span class="akrsp-marker-dot" style="background:#C9A24B"></span></div>', className:'akrsp-divicon', iconSize:[26,26], iconAnchor:[13,13] });
 
+const vertexIcon = L.divIcon({
+  html: '<div class="w-4 h-4 bg-emerald-600 border-2 border-white rounded-full shadow-md cursor-grab active:cursor-grabbing hover:scale-125 transition-transform"></div>',
+  className: 'akrsp-divicon',
+  iconSize: [16, 16],
+  iconAnchor: [8, 8],
+});
+
 function ClickLayer({ onPick }) {
-  useMapEvents({ click(e){ onPick(e.latlng); } });
+  useMapEvents({
+    click(e){
+      if (e && e.latlng) {
+        onPick(e.latlng);
+      }
+    }
+  });
+  return null;
+}
+
+function MapCenterController({ center }) {
+  const map = useMap();
+  useEffect(() => {
+    if (center && !isNaN(center[0]) && !isNaN(center[1]) && center[0] !== 0 && center[1] !== 0) {
+      map.setView(center, map.getZoom());
+    }
+  }, [center, map]);
+  return null;
+}
+
+function ZoneMapClickListener({ onMapClick, isDrawing }) {
+  useMapEvents({
+    click(e) {
+      if (isDrawing) {
+        onMapClick([Number(e.latlng.lat.toFixed(5)), Number(e.latlng.lng.toFixed(5))]);
+      }
+    },
+  });
   return null;
 }
 
@@ -21,22 +64,111 @@ export default function CMS() {
   const { id } = useParams();
   const editing = id ? projects.get(id) : null;
 
-  const districtOpts = user.role === 'gm' ? DISTRICTS.filter(d => d.region === user.region) : DISTRICTS;
+  const districtOpts = user.role === 'gm' ? DISTRICTS.filter(d => (user.districts || []).includes(d.id)) : DISTRICTS;
 
-  const [form, setForm] = useState(() => editing ? { ...editing } : {
+  const [form, setForm] = useState(() => editing ? {
+    ...editing,
+    is_bridge_project: editing.is_bridge_project || false,
+    bridge_lat: editing.bridge_lat ?? editing.latitude ?? 35.9,
+    bridge_lng: editing.bridge_lng ?? editing.longitude ?? 74.3,
+    zones: editing.zones || [],
+  } : {
     title:'', description_short:'', description_long:'', thematic_area: THEMATIC_AREAS[0].id,
     district: districtOpts[0]?.id || '', village:'', status:'Ongoing', year: new Date().getFullYear(),
     budget:0, beneficiaries:0, households:0, coverage:'', focal_person:'', latitude: 35.9, longitude:74.3,
-    pipeline_stage:'identification', images:[],
+    bridge_lat: 35.9, bridge_lng: 74.3,
+    pipeline_stage:'identification', images:[], is_bridge_project: false, zones: [],
   });
   const [error, setError] = useState('');
   const [saved, setSaved] = useState(false);
+  const [pickerLayer, setPickerLayer] = useState(MAP_LAYERS[0]);
+  const [bridgePickerLayer, setBridgePickerLayer] = useState(MAP_LAYERS[0]);
+  const [lsoRows, setLsoRows] = useState(() => lso_offices.list({}, user));
+  const [lsoForm, setLsoForm] = useState({ id: null, name:'', district: districtOpts[0]?.id || '', village:'', latitude:35.9, longitude:74.3, contact_person:'', contact_number:'' });
+  const [lsoError, setLsoError] = useState('');
+  const [lsoSaved, setLsoSaved] = useState(false);
+  const [lsoEditor, setLsoEditor] = useState(false);
+
+  // Zone drawer state
+  const [isDrawingZone, setIsDrawingZone] = useState(false);
+  const [editingZoneId, setEditingZoneId] = useState(null);
+  const [activeVertices, setActiveVertices] = useState([]);
+  const [zoneLabel, setZoneLabel] = useState('');
 
   const set = (k,v) => setForm(f => ({ ...f, [k]: v }));
+  const setLso = (k,v) => setLsoForm(f => ({ ...f, [k]: v }));
 
   const handleImages = (files) => {
     const imgs = [...files].slice(0,5).map(f => URL.createObjectURL(f));
     set('images', [...(form.images||[]), ...imgs]);
+  };
+
+  const startNewZone = () => {
+    setIsDrawingZone(true);
+    setEditingZoneId(null);
+    setActiveVertices([]);
+    setZoneLabel(`Zone ${(form.zones?.length || 0) + 1}`);
+  };
+
+  const editZone = (zone) => {
+    setIsDrawingZone(true);
+    setEditingZoneId(zone.id);
+    setActiveVertices([...(zone.coordinates || [])]);
+    setZoneLabel(zone.label || '');
+  };
+
+  const deleteZone = (zoneId) => {
+    if (window.confirm('Are you sure you want to delete this zone?')) {
+      set('zones', (form.zones || []).filter((z, i) => z.id ? z.id !== zoneId : i !== zoneId));
+      if (editingZoneId === zoneId) {
+        cancelZoneDrawing();
+      }
+    }
+  };
+
+  const addVertex = (coord) => {
+    setActiveVertices(prev => [...prev, coord]);
+  };
+
+  const updateVertex = (index, coord) => {
+    setActiveVertices(prev => {
+      const next = [...prev];
+      next[index] = coord;
+      return next;
+    });
+  };
+
+  const undoLastVertex = () => {
+    setActiveVertices(prev => prev.slice(0, -1));
+  };
+
+  const cancelZoneDrawing = () => {
+    setIsDrawingZone(false);
+    setEditingZoneId(null);
+    setActiveVertices([]);
+    setZoneLabel('');
+  };
+
+  const finalizeZone = () => {
+    if (activeVertices.length < 3) return;
+    const areaSqm = calculatePolygonAreaSqm(activeVertices);
+    const newZone = {
+      id: editingZoneId || ('z_' + Math.random().toString(36).slice(2, 9)),
+      label: zoneLabel.trim() || `Zone ${(form.zones?.length || 0) + 1}`,
+      coordinates: activeVertices,
+      area_sqm: areaSqm,
+    };
+
+    const existingZones = form.zones || [];
+    let updatedZones = [];
+    if (editingZoneId) {
+      updatedZones = existingZones.map(z => z.id === editingZoneId ? newZone : z);
+    } else {
+      updatedZones = [...existingZones, newZone];
+    }
+
+    set('zones', updatedZones);
+    cancelZoneDrawing();
   };
 
   const submit = (e) => {
@@ -55,6 +187,42 @@ export default function CMS() {
       setTimeout(() => navigate('/projects'), 900);
     } catch (err) {
       setError(err.message);
+    }
+  };
+
+  const saveLso = (e) => {
+    e.preventDefault();
+    setLsoError(''); setLsoSaved(false);
+    try {
+      if (!lsoForm.name.trim()) throw new Error('LSO office name is required');
+      if (!lsoForm.district) throw new Error('District is required');
+      if (user.role === 'gm' && !DISTRICTS.find(d => d.id === lsoForm.district)) throw new Error('District outside scope');
+      if (lsoEditor) {
+        lso_offices.update(lsoForm.id, lsoForm, user);
+      } else {
+        lso_offices.create(lsoForm, user);
+      }
+      const nextRows = lso_offices.list({}, user);
+      setLsoRows(nextRows);
+      setLsoForm({ id: null, name:'', district: districtOpts[0]?.id || '', village:'', latitude:35.9, longitude:74.3, contact_person:'', contact_number:'' });
+      setLsoEditor(false);
+      setLsoSaved(true);
+    } catch (err) {
+      setLsoError(err.message);
+    }
+  };
+
+  const editLso = (row) => {
+    setLsoError('');
+    setLsoEditor(true);
+    setLsoSaved(false);
+    setLsoForm({ ...row });
+  };
+
+  const removeLso = (id) => {
+    if (window.confirm('Delete this LSO office?')) {
+      lso_offices.remove(id);
+      setLsoRows(lso_offices.list({}, user));
     }
   };
 
@@ -105,7 +273,7 @@ export default function CMS() {
           <div>
             <label className="text-xs font-medium text-akrsp-deep">Status</label>
             <select value={form.status} onChange={e=>set('status',e.target.value)} className="mt-1 w-full h-10 px-3 rounded-lg border border-border text-sm">
-              {STATUS_OPTIONS.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}
+              {STATUS_OPTIONS.map(s => <option key={s.id} value={s.label}>{s.label}</option>)}
             </select>
           </div>
           <div>
@@ -115,7 +283,7 @@ export default function CMS() {
           <div>
             <label className="text-xs font-medium text-akrsp-deep">Pipeline Stage</label>
             <select value={form.pipeline_stage} onChange={e=>set('pipeline_stage',e.target.value)} className="mt-1 w-full h-10 px-3 rounded-lg border border-border text-sm">
-              {PIPELINE_STAGES.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}
+              {PIPELINE_STAGES.map(s => <option key={s.id} value={s.label}>{s.label}</option>)}
             </select>
           </div>
           <div>
@@ -138,31 +306,235 @@ export default function CMS() {
             <label className="text-xs font-medium text-akrsp-deep">Coverage</label>
             <input value={form.coverage} onChange={e=>set('coverage',e.target.value)} className="mt-1 w-full h-10 px-3 rounded-lg border border-border text-sm" />
           </div>
+
+          {/* Bridge project toggle */}
+          <div className="md:col-span-2 pt-1">
+            <label className="flex items-center gap-2.5 text-xs font-semibold text-akrsp-deep cursor-pointer select-none bg-stone-50 border border-stone-200 p-3 rounded-lg hover:bg-stone-100 transition-colors">
+              <input
+                type="checkbox"
+                checked={form.is_bridge_project || false}
+                onChange={e => set('is_bridge_project', e.target.checked)}
+                className="w-4 h-4 rounded border-border text-akrsp-deep focus:ring-akrsp-deep/20 cursor-pointer"
+              />
+              <span className="flex items-center gap-1.5">
+                <span>🌉</span> Mark as Bridge Project
+                <span className="text-[10px] text-stone-500 font-normal">(attaches a secondary bridge icon badge overlay on map markers)</span>
+              </span>
+            </label>
+          </div>
         </div>
 
-        {/* Coordinate picker */}
+        {/* Coordinate picker with Layer Switching (Bug 1) and Click-to-Pin/Auto-Pan (Bug 2) */}
         <div>
           <label className="text-xs font-medium text-akrsp-deep">Project Coordinates — click map or enter manually</label>
           <div className="mt-1 flex flex-col md:flex-row gap-3">
-            <div className="flex-1 h-56 rounded-lg overflow-hidden border border-border">
-              <MapContainer center={[form.latitude, form.longitude]} zoom={9} className="w-full h-full" style={{background:'#e8efe9'}}>
-                <TileLayer url="https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png" attribution="OpenTopoMap" />
-                <Marker position={[form.latitude, form.longitude]} icon={pickIcon} />
+            <div className="flex-1 h-56 rounded-lg overflow-hidden border border-border relative">
+              <MapContainer center={[form.latitude || 35.9, form.longitude || 74.3]} zoom={9} className="w-full h-full" style={{background:'#e8efe9'}}>
+                <TileLayer url={pickerLayer.url} attribution={pickerLayer.attribution} maxZoom={pickerLayer.maxZoom} />
                 <ClickLayer onPick={(ll)=>{ set('latitude',Number(ll.lat.toFixed(5))); set('longitude',Number(ll.lng.toFixed(5))); }} />
+                <MapCenterController center={[form.latitude, form.longitude]} />
               </MapContainer>
+
+              {/* Layer switcher control (Bug 1 fix) */}
+              <div className="absolute top-2 right-2 z-[1000] bg-white rounded-lg shadow-lg border border-border p-1 flex gap-1">
+                {MAP_LAYERS.map(l => (
+                  <button
+                    key={l.id}
+                    type="button"
+                    onClick={() => setPickerLayer(l)}
+                    className={`px-2 py-1 text-[10px] sm:px-2.5 sm:py-1 sm:text-xs rounded-md transition-colors ${
+                      pickerLayer.id === l.id ? 'bg-akrsp-deep text-white' : 'text-akrsp-deep hover:bg-muted'
+                    }`}
+                  >
+                    {l.name.split(' ')[0]}
+                  </button>
+                ))}
+              </div>
             </div>
             <div className="flex gap-2 md:flex-col md:w-32">
               <div className="flex-1">
                 <label className="text-[10px] text-muted-foreground">Latitude</label>
-                <input type="number" step="0.0001" value={form.latitude} onChange={e=>set('latitude',Number(e.target.value))} className="w-full h-9 px-2 rounded-lg border border-border text-xs" />
+                <input
+                  type="number"
+                  step="0.0001"
+                  value={form.latitude}
+                  onChange={e => set('latitude', e.target.value === '' ? '' : Number(e.target.value))}
+                  className="w-full h-9 px-2 rounded-lg border border-border text-xs"
+                />
               </div>
               <div className="flex-1">
                 <label className="text-[10px] text-muted-foreground">Longitude</label>
-                <input type="number" step="0.0001" value={form.longitude} onChange={e=>set('longitude',Number(e.target.value))} className="w-full h-9 px-2 rounded-lg border border-border text-xs" />
+                <input
+                  type="number"
+                  step="0.0001"
+                  value={form.longitude}
+                  onChange={e => set('longitude', e.target.value === '' ? '' : Number(e.target.value))}
+                  className="w-full h-9 px-2 rounded-lg border border-border text-xs"
+                />
               </div>
             </div>
           </div>
         </div>
+
+        {/* Zone Drawing Tool (Climate Resilience) */}
+        {isZoneDrawingEnabled(form.thematic_area) && (
+          <div className="border-t border-border pt-4 mt-2">
+            <div className="flex items-center justify-between mb-2">
+              <div>
+                <label className="text-xs font-semibold text-akrsp-deep flex items-center gap-1.5">
+                  <span>🌿 Project Geographic Zones / Plantation Polygons</span>
+                  <span className="text-[10px] font-normal px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300 font-medium">
+                    Climate Resilience Feature
+                  </span>
+                </label>
+                <p className="text-[11px] text-muted-foreground">
+                  Trace irregular plantation or conservation boundaries on the map. Vertices have no limit.
+                </p>
+              </div>
+
+              {!isDrawingZone && (
+                <button
+                  type="button"
+                  onClick={startNewZone}
+                  className="h-8 px-3 rounded-lg bg-emerald-700 text-white text-xs font-medium hover:bg-emerald-800 flex items-center gap-1.5 shadow-sm"
+                >
+                  <Plus size={14} /> Draw New Zone
+                </button>
+              )}
+            </div>
+
+            {/* Saved Zones list */}
+            {form.zones && form.zones.length > 0 && !isDrawingZone && (
+              <div className="space-y-2 mb-3">
+                {form.zones.map((zone, idx) => (
+                  <div key={zone.id || idx} className="flex items-center justify-between bg-stone-50 border border-stone-200 rounded-lg p-2.5 text-xs">
+                    <div>
+                      <div className="font-semibold text-akrsp-deep">{zone.label || `Zone ${idx + 1}`}</div>
+                      <div className="text-[10px] text-stone-500 font-mono">
+                        {zone.coordinates?.length || 0} vertices · {formatArea(zone.area_sqm)}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => editZone(zone)}
+                        className="h-7 px-2.5 rounded border border-stone-300 bg-white text-stone-700 text-[11px] font-medium hover:bg-stone-100 flex items-center gap-1"
+                      >
+                        <Edit2 size={12} /> Edit
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => deleteZone(zone.id || idx)}
+                        className="h-7 px-2.5 rounded border border-red-200 bg-white text-red-600 text-[11px] font-medium hover:bg-red-50 flex items-center gap-1"
+                      >
+                        <Trash2 size={12} /> Delete
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Active Drawing Map Controls & Map */}
+            {isDrawingZone && (
+              <div className="bg-emerald-50/60 border border-emerald-200 rounded-xl p-3 space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-2.5 rounded-lg border border-emerald-200 shadow-sm">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-semibold text-emerald-900">
+                      {editingZoneId ? 'Editing Zone' : 'Drawing New Zone'}
+                    </span>
+                    <span className="text-[11px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-medium font-mono">
+                      {activeVertices.length} vertices
+                    </span>
+                    <span className="text-[11px] font-mono text-emerald-900 font-bold">
+                      Area: {formatArea(calculatePolygonAreaSqm(activeVertices))}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={undoLastVertex}
+                      disabled={activeVertices.length === 0}
+                      className="h-8 px-2.5 rounded border border-stone-300 bg-white text-stone-700 text-xs font-medium hover:bg-stone-50 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1"
+                    >
+                      <RotateCcw size={13} /> Undo
+                    </button>
+                    <button
+                      type="button"
+                      onClick={finalizeZone}
+                      disabled={activeVertices.length < 3}
+                      className="h-8 px-3 rounded bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 shadow-sm"
+                    >
+                      <CheckCircle2 size={14} /> Finalize Zone
+                    </button>
+                    <button
+                      type="button"
+                      onClick={cancelZoneDrawing}
+                      className="h-8 px-2.5 rounded border border-stone-300 text-stone-600 text-xs hover:bg-stone-100"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex gap-2 items-center">
+                  <label className="text-xs font-medium text-stone-700 shrink-0">Zone Label:</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Plantation Block A"
+                    value={zoneLabel}
+                    onChange={e => setZoneLabel(e.target.value)}
+                    className="flex-1 h-8 px-2.5 rounded-lg border border-border text-xs focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                  />
+                </div>
+
+                <div className="h-64 rounded-lg overflow-hidden border border-emerald-300 relative shadow-inner">
+                  <MapContainer center={[form.latitude, form.longitude]} zoom={11} className="w-full h-full" style={{ background: '#e8efe9' }}>
+                    <TileLayer url="https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png" attribution="OpenTopoMap" />
+
+                    {/* Click listener for placing vertices */}
+                    <ZoneMapClickListener isDrawing={isDrawingZone} onMapClick={addVertex} />
+
+                    {/* Existing non-edited zones */}
+                    {(form.zones || []).filter(z => z.id !== editingZoneId).map((z, i) => (
+                      <Polygon key={z.id || i} positions={z.coordinates} pathOptions={{ color: '#059669', fillColor: '#10B981', fillOpacity: 0.15, weight: 1.5, dashArray: '3' }} />
+                    ))}
+
+                    {/* Active polyline/polygon outline */}
+                    {activeVertices.length > 0 && (
+                      <>
+                        {activeVertices.length >= 3 ? (
+                          <Polygon positions={activeVertices} pathOptions={{ color: '#047857', fillColor: '#10B981', fillOpacity: 0.3, weight: 2.5 }} />
+                        ) : (
+                          <Polyline positions={activeVertices} pathOptions={{ color: '#047857', weight: 2.5, dashArray: '4' }} />
+                        )}
+                        {/* Vertex draggable handles */}
+                        {activeVertices.map((v, i) => (
+                          <Marker
+                            key={i}
+                            position={v}
+                            draggable={true}
+                            icon={vertexIcon}
+                            eventHandlers={{
+                              dragend: (e) => {
+                                const ll = e.target.getLatLng();
+                                updateVertex(i, [Number(ll.lat.toFixed(5)), Number(ll.lng.toFixed(5))]);
+                              }
+                            }}
+                          />
+                        ))}
+                      </>
+                    )}
+                  </MapContainer>
+                  <div className="absolute bottom-2 left-2 z-[1000] bg-white/90 backdrop-blur text-stone-700 text-[10px] px-2 py-1 rounded border border-stone-200 shadow-sm pointer-events-none">
+                    Click map to add vertex · Drag green dots to adjust vertex
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Image upload (simulated — pre-marked for CloudinaryJS later) */}
         <div>

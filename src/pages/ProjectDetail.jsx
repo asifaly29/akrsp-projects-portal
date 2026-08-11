@@ -63,6 +63,11 @@ export default function ProjectDetail() {
             <div className="flex items-center gap-2 mb-2 flex-wrap">
               <span className="text-[11px] px-2.5 py-1 rounded-full text-white" style={{background:t.color}}>{t.name}</span>
               <span className="text-[11px] px-2.5 py-1 rounded-full" style={{background:status.color+'18', color:status.color}}>{project.status}</span>
+              {project.is_bridge_project && (
+                <span className="text-[11px] px-2.5 py-1 rounded-full bg-slate-900 text-white font-medium flex items-center gap-1">
+                  🌉 Bridge Project
+                </span>
+              )}
               <span className="text-[11px] text-muted-foreground">{project.site_id}</span>
             </div>
             <h1 className="text-xl md:text-2xl font-semibold text-akrsp-deep leading-tight">{project.title}</h1>
@@ -102,6 +107,9 @@ export default function ProjectDetail() {
             <div className="h-40 rounded-lg overflow-hidden border border-border">
               <MapContainer center={[project.latitude, project.longitude]} zoom={11} className="w-full h-full" style={{background:'#e8efe9'}}>
                 <TileLayer url="https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png" attribution="OpenTopoMap"/>
+                {project.zones?.map((z, i) => (
+                  <Polygon key={i} positions={z.coordinates} pathOptions={{ color: t.color, fillColor: t.color, fillOpacity: 0.25, weight: 2 }} />
+                ))}
                 <Marker position={[project.latitude, project.longitude]} icon={pinIcon(t.color)}/>
               </MapContainer>
             </div>

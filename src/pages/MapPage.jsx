@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAppAuth } from '@/lib/AppAuth';
 import { useFilters } from '@/lib/FilterContext';
-import { projects } from '@/lib/dataService';
+import { projects, lso_offices, places } from '@/lib/dataService';
 import { getDistrict, getThematic, STATUS_OPTIONS } from '@/lib/constants';
 import MapExplorer from '@/components/MapExplorer';
 import FilterBar from '@/components/FilterBar';
@@ -10,14 +10,26 @@ import { X, MapPin, Users, Home, Wallet, ArrowRight, Phone } from 'lucide-react'
 
 export default function MapPage() {
   const { user } = useAppAuth();
-  const { filters } = useFilters();
+  const { filters, resetSignal } = useFilters();
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const [selected, setSelected] = useState(null);
   const [districtCenter, setDistrictCenter] = useState(null);
+  const [placeCenter, setPlaceCenter] = useState(null);
+  const [showLso, setShowLso] = useState(true);
 
   const all = useMemo(() => projects.all(user), [user]);
   const filtered = useMemo(() => projects.list(filters, user), [filters, user]);
+  const lsoItems = useMemo(() => lso_offices.list({ district: filters.district }, user), [filters.district, user]);
+
+  // Handle clear button resetSignal
+  useEffect(() => {
+    if (resetSignal) {
+      setSelected(null);
+      setDistrictCenter(null);
+      setPlaceCenter(null);
+    }
+  }, [resetSignal]);
 
   // Fly-to-site from Directory via ?flyto=ID
   useEffect(() => {
@@ -43,10 +55,21 @@ export default function MapPage() {
   const t = selected ? getThematic(selected.thematic_area) : null;
   const detailImage = selected?.images?.[0] || null;
 
+  const handleSearchSuggestion = (entry, type = 'project') => {
+    if (type === 'project') {
+      setSelected(entry);
+      setPlaceCenter(null);
+    } else {
+      const place = entry;
+      setSelected(null);
+      setPlaceCenter({ latitude: place.latitude, longitude: place.longitude });
+    }
+  };
+
   return (
     <div className="flex flex-col h-full">
       <div className="p-3 pb-2">
-        <FilterBar />
+        <FilterBar onSuggestionSelect={handleSearchSuggestion} />
       </div>
       <div className="flex-1 flex flex-col md:flex-row relative px-3 pb-3 min-h-0 gap-3">
         <div className="flex-1 relative rounded-xl overflow-hidden border border-border min-w-0">
@@ -65,8 +88,18 @@ export default function MapPage() {
               districtCenter={districtCenter}
               statusFilter={filters.status}
               districtActive={filters.district && filters.district !== 'all'}
+              resetSignal={resetSignal}
+              placeCenter={placeCenter}
+              lsoItems={lsoItems}
+              showLso={showLso}
             />
           )}
+        </div>
+
+        <div className="absolute right-4 top-4 z-[1300]">
+          <button onClick={() => setShowLso(v => !v)} className="bg-white border border-border rounded-lg px-3 py-1.5 text-[10px] font-semibold text-akrsp-deep shadow-sm">
+            {showLso ? 'Hide LSO' : 'Show LSO'}
+          </button>
         </div>
 
         {selected && t && (
