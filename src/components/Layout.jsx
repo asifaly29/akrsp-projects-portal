@@ -6,7 +6,7 @@ import { logo } from '@/lib/dataService';
 import { FilterProvider } from '@/lib/FilterContext';
 import {
   LayoutDashboard, Map as MapIcon, FolderKanban, FilePlus2, KanbanSquare,
-  Users, Bell, User as UserIcon, LogOut, Menu, X, Radio, Search
+  Users, Bell, User as UserIcon, LogOut, Menu, X, Radio, Search, Calendar
 } from 'lucide-react';
 
 const NAV = [
@@ -15,6 +15,7 @@ const NAV = [
   { to: '/projects', label: 'Projects Directory', icon: FolderKanban, roles: ['admin','gm'] },
   { to: '/cms', label: 'CMS', icon: FilePlus2, roles: ['admin','gm'] },
   { to: '/pipeline', label: 'Pipeline', icon: KanbanSquare, roles: ['admin','gm'] },
+  { to: '/calendar', label: 'Calendar', icon: Calendar, roles: ['admin','gm'] },
   { to: '/team', label: 'Team', icon: Users, roles: ['admin'] },
   { to: '/notifications', label: 'Notifications', icon: Bell, roles: ['admin','gm'] },
   { to: '/profile', label: 'Profile', icon: UserIcon, roles: ['admin','gm'] },

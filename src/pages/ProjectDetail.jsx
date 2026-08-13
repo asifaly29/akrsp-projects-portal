@@ -1,20 +1,106 @@
-import React, { useMemo, useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { projects } from '@/lib/dataService';
 import { getThematic, STATUS_OPTIONS, getStage } from '@/lib/constants';
-import { MapContainer, TileLayer, Marker, CircleMarker } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker, CircleMarker, Polygon } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { ArrowLeft, MapPin, Users, Home, Wallet, Phone, Calendar, Map as MapIcon, ChevronRight, ChevronLeft } from 'lucide-react';
+import { jsPDF } from 'jspdf';
+import html2canvas from 'html2canvas';
+import { ArrowLeft, MapPin, Users, Home, Wallet, Phone, Calendar, Map as MapIcon, ChevronRight, ChevronLeft, Download } from 'lucide-react';
 
 const pinIcon = (color) => L.divIcon({ html: `<div class="akrsp-marker akrsp-marker-selected"><span class="akrsp-marker-dot" style="background:${color}"></span></div>`, className:'akrsp-divicon', iconSize:[26,26], iconAnchor:[13,13] });
 
 export default function ProjectDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const mapSnippetRef = useRef(null);
   const [imgIdx, setImgIdx] = useState(0);
   const [imgError, setImgError] = useState(false);
   const project = useMemo(() => projects.get(id), [id]);
+
+  const downloadProjectReport = async () => {
+    if (!project) return;
+
+    const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const pageHeight = doc.internal.pageSize.getHeight();
+
+    doc.setFillColor(17, 48, 35);
+    doc.rect(0, 0, pageWidth, 48, 'F');
+    doc.setTextColor(255, 255, 255);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(18);
+    doc.text('AKRSP Project Report', 36, 28);
+
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(235, 230, 217);
+    doc.text(`${project.site_id || project.id}`, 36, 44);
+
+    doc.setTextColor(23, 33, 33);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(13);
+    doc.text('Project Overview', 36, 88);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(10);
+    const overviewLines = doc.splitTextToSize(project.description_long || project.description_short || 'No description available.', 500);
+    doc.text(overviewLines, 36, 108);
+
+    doc.setFont('helvetica', 'bold');
+    doc.text('Status', 36, 160);
+    doc.setFont('helvetica', 'normal');
+    doc.text(String(project.status || 'Unknown'), 120, 160);
+
+    doc.setFont('helvetica', 'bold');
+    doc.text('Thematic Area', 36, 176);
+    doc.setFont('helvetica', 'normal');
+    doc.text(String(getThematic(project.thematic_area).name), 120, 176);
+
+    doc.setFont('helvetica', 'bold');
+    doc.text('District / Village', 36, 192);
+    doc.setFont('helvetica', 'normal');
+    doc.text(`${project.district || '—'} / ${project.village || '—'}`, 120, 192);
+
+    doc.setFont('helvetica', 'bold');
+    doc.text('Beneficiaries', 36, 208);
+    doc.setFont('helvetica', 'normal');
+    doc.text(String(Number(project.beneficiaries || 0).toLocaleString()), 120, 208);
+
+    doc.setFont('helvetica', 'bold');
+    doc.text('Budget', 36, 224);
+    doc.setFont('helvetica', 'normal');
+    doc.text(`₨${Number(project.budget || 0).toLocaleString()}`, 120, 224);
+
+    if (mapSnippetRef.current) {
+      try {
+        const canvas = await html2canvas(mapSnippetRef.current, { backgroundColor: '#ffffff', useCORS: true, scale: 2 });
+        const imgData = canvas.toDataURL('image/png');
+        const imgWidth = pageWidth - 72;
+        const imgHeight = Math.max(150, Math.round((canvas.height / canvas.width) * imgWidth * 0.55));
+        const mapY = 250;
+        if (mapY + imgHeight > pageHeight - 30) {
+          doc.addPage();
+        }
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(12);
+        doc.text('Map View Snippet', 36, 270);
+        doc.addImage(imgData, 'PNG', 36, 284, imgWidth, Math.min(imgHeight, 160));
+      } catch (err) {
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(11);
+        doc.text('Map view snippet could not be included in this export.', 36, 270);
+      }
+    }
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(98, 102, 105);
+    doc.text(`Generated: ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}`, pageWidth - 212, pageHeight - 18);
+
+    doc.save(`${String(project.title || 'project-report').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.pdf`);
+  };
 
   useEffect(() => {
     setImgIdx(0);
@@ -100,11 +186,14 @@ export default function ProjectDetail() {
               <Row icon={Wallet} label="Budget" value={`₨${project.budget.toLocaleString()}`}/>
               <Row icon={Phone} label="Focal Person" value={project.focal_person}/>
             </div>
+            <div className="mt-4 pt-3 border-t border-border">
+              <button onClick={downloadProjectReport} className="w-full h-9 rounded-lg border border-akrsp-deep text-akrsp-deep text-sm font-medium flex items-center justify-center gap-1.5 hover:bg-akrsp-light"><Download size={14}/> Download PDF Report</button>
+            </div>
           </div>
 
           <div className="bg-white rounded-xl border border-border p-4">
             <h3 className="text-sm font-semibold text-akrsp-deep mb-2">Location</h3>
-            <div className="h-40 rounded-lg overflow-hidden border border-border">
+            <div ref={mapSnippetRef} className="h-40 rounded-lg overflow-hidden border border-border">
               <MapContainer center={[project.latitude, project.longitude]} zoom={11} className="w-full h-full" style={{background:'#e8efe9'}}>
                 <TileLayer url="https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png" attribution="OpenTopoMap"/>
                 {project.zones?.map((z, i) => (
@@ -115,6 +204,7 @@ export default function ProjectDetail() {
             </div>
             <div className="text-[10px] font-mono text-muted-foreground mt-2">Lat {project.latitude.toFixed(5)}, Lng {project.longitude.toFixed(5)}</div>
             <button onClick={()=>navigate(`/map?flyto=${project.id}`)} className="w-full mt-3 h-9 rounded-lg bg-akrsp-deep text-white text-sm font-medium flex items-center justify-center gap-1.5 hover:bg-akrsp-deep/90"><MapIcon size={14}/> View on Map / Fly to Site</button>
+            <button onClick={downloadProjectReport} className="w-full mt-3 h-9 rounded-lg border border-akrsp-deep text-akrsp-deep text-sm font-medium flex items-center justify-center gap-1.5 hover:bg-akrsp-light"><Download size={14}/> Download PDF Report</button>
           </div>
         </div>
       </div>

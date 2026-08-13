@@ -2,7 +2,7 @@ import React from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
 import { useAppAuth } from '@/lib/AppAuth';
 
-export default function ProtectedRoute({ roles }) {
+export default function ProtectedRoute({ roles, children }) {
   const { user } = useAppAuth();
   if (!user) return <Navigate to="/login" replace />;
   if (roles && !roles.includes(user.role)) {
@@ -16,5 +16,6 @@ export default function ProtectedRoute({ roles }) {
       </div>
     );
   }
+  if (children) return children;
   return <Outlet />;
 }

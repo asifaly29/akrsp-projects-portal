@@ -14,9 +14,9 @@ export default function MapPage() {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const [selected, setSelected] = useState(null);
+  const [selectedLso, setSelectedLso] = useState(null);
   const [districtCenter, setDistrictCenter] = useState(null);
   const [placeCenter, setPlaceCenter] = useState(null);
-  const [showLso, setShowLso] = useState(true);
 
   const all = useMemo(() => projects.all(user), [user]);
   const filtered = useMemo(() => projects.list(filters, user), [filters, user]);
@@ -26,6 +26,7 @@ export default function MapPage() {
   useEffect(() => {
     if (resetSignal) {
       setSelected(null);
+      setSelectedLso(null);
       setDistrictCenter(null);
       setPlaceCenter(null);
     }
@@ -58,12 +59,22 @@ export default function MapPage() {
   const handleSearchSuggestion = (entry, type = 'project') => {
     if (type === 'project') {
       setSelected(entry);
+      setSelectedLso(null);
       setPlaceCenter(null);
-    } else {
-      const place = entry;
-      setSelected(null);
-      setPlaceCenter({ latitude: place.latitude, longitude: place.longitude });
+      return;
     }
+
+    if (type === 'lso') {
+      setSelected(null);
+      setSelectedLso(entry);
+      setPlaceCenter({ latitude: entry.latitude, longitude: entry.longitude });
+      return;
+    }
+
+    const place = entry;
+    setSelected(null);
+    setSelectedLso(null);
+    setPlaceCenter({ latitude: place.latitude, longitude: place.longitude });
   };
 
   return (
@@ -85,21 +96,16 @@ export default function MapPage() {
               items={filtered}
               selectedProject={selected}
               onSelectProject={setSelected}
+              selectedLso={selectedLso}
+              onSelectLso={setSelectedLso}
               districtCenter={districtCenter}
               statusFilter={filters.status}
               districtActive={filters.district && filters.district !== 'all'}
               resetSignal={resetSignal}
               placeCenter={placeCenter}
               lsoItems={lsoItems}
-              showLso={showLso}
             />
           )}
-        </div>
-
-        <div className="absolute right-4 top-4 z-[1300]">
-          <button onClick={() => setShowLso(v => !v)} className="bg-white border border-border rounded-lg px-3 py-1.5 text-[10px] font-semibold text-akrsp-deep shadow-sm">
-            {showLso ? 'Hide LSO' : 'Show LSO'}
-          </button>
         </div>
 
         {selected && t && (

@@ -36,9 +36,10 @@ function makeBridgeIcon(color = '#475569') {
   return L.divIcon({ html, className: 'akrsp-divicon', iconSize: [30, 30], iconAnchor: [15, 15] });
 }
 
-function makeLsoIcon() {
-  const html = `<div class="akrsp-marker akrsp-marker-lso">
-    <div class="akrsp-marker-icon" style="background:#14532d; border: 2px solid #fff; display:flex;align-items:center;justify-content:center;">
+function makeLsoIcon({ selected, pulse } = {}) {
+  const html = `<div class="akrsp-marker akrsp-marker-lso ${selected ? 'akrsp-marker-selected' : ''}">
+    ${pulse ? '<span class="akrsp-pulse-ring" style="background:#14532d"></span>' : ''}
+    <div class="akrsp-marker-icon" style="background:#14532d; border: 2px solid #fff; display:flex;align-items:center;justify:center;">
       <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10"/><path d="M19 21V10"/><path d="M5 10l7-7 7 7"/><path d="M7 10h10"/><path d="M7 13h10"/><path d="M7 16h10"/></svg>
     </div>
   </div>`;
@@ -94,23 +95,25 @@ function CustomZoomControl({ map, maxZoom }) {
 }
 
 // Child that flies to selected project / district and preserves the user’s manual zoom freedom
-function MapController({ selectedProject, districtCenter, filteredItems, districtActive, maxAllowedZoom, resetSignal, placeCenter }) {
+function MapController({ selectedProject, selectedLso, districtCenter, filteredItems, districtActive, maxAllowedZoom, resetSignal, placeCenter }) {
   const map = useMap();
   const first = useRef(true);
 
   useEffect(() => {
     if (selectedProject) {
       map.flyTo([selectedProject.latitude, selectedProject.longitude], PROJECT_MAX_ZOOM, { duration: 1.4 });
+    } else if (selectedLso) {
+      map.flyTo([selectedLso.latitude, selectedLso.longitude], PROJECT_MAX_ZOOM, { duration: 1.4 });
     } else if (placeCenter) {
       map.flyTo([placeCenter.latitude, placeCenter.longitude], 11, { duration: 1.2 });
     }
-  }, [selectedProject, maxAllowedZoom, map, placeCenter]);
+  }, [selectedProject, selectedLso, maxAllowedZoom, map, placeCenter]);
 
   useEffect(() => {
-    if (districtCenter && !selectedProject && !placeCenter) {
+    if (districtCenter && !selectedProject && !selectedLso && !placeCenter) {
       map.flyTo(districtCenter, 10, { duration: 1.4 });
     }
-  }, [districtCenter, selectedProject, placeCenter, map]);
+  }, [districtCenter, selectedProject, selectedLso, placeCenter, map]);
 
   useEffect(() => {
     if (resetSignal) {
@@ -118,14 +121,8 @@ function MapController({ selectedProject, districtCenter, filteredItems, distric
     }
   }, [resetSignal, maxAllowedZoom, map]);
 
-  useEffect(() => {
-    if (first.current) { first.current = false; return; }
-    if (filteredItems.length > 1 && !selectedProject && !districtActive && !resetSignal && !placeCenter) {
-      const group = L.featureGroup(filteredItems.map(p => L.marker([p.latitude, p.longitude])));
-      try { map.flyToBounds(group.getBounds().pad(0.25), { duration: 1.2, maxZoom: 11 }); } catch {}
-    }
-  }, [filteredItems, selectedProject, districtActive, resetSignal, placeCenter, map]);
-
+  // Prevent automatic viewport resets on generic filter changes (status / thematic / year).
+  // District selection retains its dedicated fly-to behavior via the districtCenter effect above.
   return null;
 }
 
@@ -152,7 +149,7 @@ function MapReady({ onReady }) {
   return null;
 }
 
-export default function MapExplorer({ items, selectedProject, onSelectProject, districtCenter, statusFilter, districtActive, resetSignal, placeCenter = null, lsoItems = [], showLso = true }) {
+export default function MapExplorer({ items, selectedProject, onSelectProject, selectedLso, onSelectLso, districtCenter, statusFilter, districtActive, resetSignal, placeCenter = null, lsoItems = [] }) {
   const [layer, setLayer] = useState(MAP_LAYERS[0]);
   const [mapRef, setMapRef] = useState(null);
   const [hovered, setHovered] = useState(null);
@@ -235,7 +232,7 @@ export default function MapExplorer({ items, selectedProject, onSelectProject, d
         {items.map(p => {
           const t = getThematic(p.thematic_area);
           const isSel = selectedProject?.id === p.id;
-          const pulse = pulseStatus === p.status;
+          const pulse = pulseStatus === p.status || isSel;
           return (
             <Marker
               key={p.id}
@@ -273,21 +270,29 @@ export default function MapExplorer({ items, selectedProject, onSelectProject, d
         })}
 
         {/* LSO office markers */}
-        {showLso && lsoItems.map(lso => (
-          <Marker
-            key={lso.id}
-            position={[lso.latitude, lso.longitude]}
-            icon={makeLsoIcon()}
-            zIndexOffset={700}
-            eventHandlers={{
-              mouseover: () => setHovered({ ...lso, is_lso: true }),
-              mouseout: () => setHovered(null),
-              click: () => setHovered({ ...lso, is_lso: true }),
-            }}
-          />
-        ))}
+        {lsoItems.map(lso => {
+          const isSel = selectedLso?.id === lso.id;
+          return (
+            <Marker
+              key={lso.id}
+              position={[lso.latitude, lso.longitude]}
+              icon={makeLsoIcon({ selected: isSel, pulse: isSel })}
+              zIndexOffset={isSel ? 900 : 700}
+              eventHandlers={{
+                mouseover: () => setHovered({ ...lso, is_lso: true }),
+                mouseout: () => setHovered(null),
+                click: () => {
+                  onSelectProject?.(null);
+                  onSelectLso?.(lso);
+                  setHovered({ ...lso, is_lso: true });
+                },
+              }}
+            />
+          );
+        })}
         <MapController
           selectedProject={selectedProject}
+          selectedLso={selectedLso}
           districtCenter={districtCenter}
           filteredItems={items}
           districtActive={districtActive}
@@ -299,10 +304,9 @@ export default function MapExplorer({ items, selectedProject, onSelectProject, d
         <MapInteractionListener onInteract={() => { setHovered(null); setHoveredZone(null); }} />
       </MapContainer>
 
-      {/* Top-Left Controls: Zoom Control + Layer Switcher (Bug 3 Repositioning) */}
-      <div className="absolute top-2 left-2 z-[1000] flex items-center gap-2 sm:top-3 sm:left-3">
-        <CustomZoomControl map={mapRef} maxZoom={effectiveMaxZoom} />
-        <div className="bg-white rounded-lg shadow-lg border border-border p-1 flex gap-1">
+      {/* Top-Left Layer Switcher */}
+      <div className="absolute top-2 left-2 z-[1000] sm:top-3 sm:left-3">
+        <div className="bg-white rounded-lg shadow-lg border border-border p-1 flex gap-1 flex-wrap">
           {MAP_LAYERS.map(l => (
             <button key={l.id} onClick={() => setLayer(l)}
               className={`px-2 py-1 text-[10px] sm:px-2.5 sm:py-1.5 sm:text-xs rounded-md transition-colors ${layer.id === l.id ? 'bg-akrsp-deep text-white' : 'text-akrsp-deep hover:bg-muted'}`}>
@@ -310,6 +314,11 @@ export default function MapExplorer({ items, selectedProject, onSelectProject, d
             </button>
           ))}
         </div>
+      </div>
+
+      {/* Top-Right Zoom Control */}
+      <div className="absolute top-2 right-2 z-[1000] sm:top-3 sm:right-3">
+        <CustomZoomControl map={mapRef} maxZoom={effectiveMaxZoom} />
       </div>
 
       {/* Legend */}

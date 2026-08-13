@@ -11,7 +11,7 @@ import enterpriseImage from '../../assets/images/10007.jpeg';
 
 export { logo };
 
-const KEYS = { projects: 'akrsp_projects', users: 'akrsp_users', notifs: 'akrsp_notifs', session: 'akrsp_session', stages: 'akrsp_stages', places: 'akrsp_places', lso_offices: 'akrsp_lso_offices' };
+const KEYS = { projects: 'akrsp_projects', users: 'akrsp_users', notifs: 'akrsp_notifs', session: 'akrsp_session', stages: 'akrsp_stages', places: 'akrsp_places', lso_offices: 'akrsp_lso_offices', calendar: 'akrsp_calendar' };
 
 const uid = () => 'p_' + Math.random().toString(36).slice(2, 9);
 
@@ -158,6 +158,14 @@ const SEED_NOTIFS = [
   { id: 'n3', title: 'Account created', body: 'GM Skardu account activated.', type: 'user', read: true, date: '2024-05-20T11:00:00' },
 ];
 
+const SEED_CALENDAR = [
+  { id: 'cal_1', project_id: 'seed_gilgit_irrigation', title: 'Irrigation Site Review', section: 'Projects Directory', type: 'review', date: '2026-08-05', district: 'Gilgit' },
+  { id: 'cal_2', project_id: 'seed_school', title: 'School Completion Audit', section: 'CMS', type: 'cms', date: '2026-08-12', district: 'Gilgit' },
+  { id: 'cal_3', project_id: 'seed_skardu_stab', title: 'Cold Desert Stabilisation Planning', section: 'Pipeline', type: 'milestone', date: '2026-08-18', district: 'Skardu' },
+  { id: 'cal_4', project_id: 'seed_khaplu', title: 'Community Girls School Field Visit', section: 'Overview - Analytics', type: 'field_visit', date: '2026-08-20', district: 'Ghanche' },
+  { id: 'cal_5', project_id: 'seed_gahkuch', title: 'Agriculture Investment Review', section: 'Projects Directory', type: 'review', date: '2026-08-26', district: 'Ghizer' },
+];
+
 // ---------- STORAGE ----------
 function read(key, fallback) {
   try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
@@ -202,6 +210,7 @@ export function seedIfEmpty() {
   if (!localStorage.getItem(KEYS.stages)) write(KEYS.stages, ['identification','appraisal','approval','implementation','monitoring','completed']);
   if (!localStorage.getItem(KEYS.places)) write(KEYS.places, SEED_PLACES);
   if (!localStorage.getItem(KEYS.lso_offices)) write(KEYS.lso_offices, SEED_LSO_OFFICES);
+  if (!localStorage.getItem(KEYS.calendar)) write(KEYS.calendar, SEED_CALENDAR);
 }
 
 seedIfEmpty();
@@ -426,6 +435,36 @@ export const users = {
 };
 
 // ---------- NOTIFICATIONS ----------
+export const calendar = {
+  list(user = null) {
+    let events = read(KEYS.calendar, SEED_CALENDAR);
+    if (user && user.role === 'gm') {
+      const allowed = allowedDistricts(user);
+      events = events.filter(e => allowed.includes(e.district));
+    }
+    return events;
+  },
+  all(user = null) {
+    return this.list(user);
+  },
+  create(data, user) {
+    const items = read(KEYS.calendar, SEED_CALENDAR);
+    const rec = { id: 'cal_' + Math.random().toString(36).slice(2, 8), created_by: user?.email || 'system', created_date: new Date().toISOString(), ...data };
+    items.push(rec); write(KEYS.calendar, items); return rec;
+  },
+  update(id, data, user) {
+    const items = read(KEYS.calendar, SEED_CALENDAR);
+    const idx = items.findIndex(e => e.id === id);
+    if (idx < 0) throw new Error('Calendar event not found');
+    items[idx] = { ...items[idx], ...data, updated_date: new Date().toISOString() };
+    write(KEYS.calendar, items); return items[idx];
+  },
+  remove(id) {
+    const items = read(KEYS.calendar, SEED_CALENDAR).filter(e => e.id !== id);
+    write(KEYS.calendar, items);
+  },
+};
+
 export const notifications = {
   list() {
     return read(KEYS.notifs, SEED_NOTIFS).sort((a,b) => new Date(b.date) - new Date(a.date));
@@ -456,7 +495,7 @@ export function applyFilter(items, f = {}) {
     }
     if (f.thematic && f.thematic !== 'all' && p.thematic_area !== f.thematic) return false;
     if (f.district && f.district !== 'all' && p.district !== f.district) return false;
-    if (f.status && f.status !== 'all' && p.status !== f.status) return false;
+    // Status selection is intentionally highlight-only on the map: it should not hide non-matching projects.
     if (f.year && f.year !== 'all' && String(p.year) !== String(f.year)) return false;
     return true;
   });

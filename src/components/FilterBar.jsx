@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useFilters } from '@/lib/FilterContext';
 import { THEMATIC_AREAS, STATUS_OPTIONS, DISTRICTS } from '@/lib/constants';
 import { useAppAuth } from '@/lib/AppAuth';
-import { years, projects, places } from '@/lib/dataService';
+import { years, projects, places, lso_offices } from '@/lib/dataService';
 import { Search, X, MapPin, Landmark } from 'lucide-react';
 
 export default function FilterBar({ showSearch = true, onSuggestionSelect }) {
@@ -26,11 +26,13 @@ export default function FilterBar({ showSearch = true, onSuggestionSelect }) {
       return p.title.toLowerCase().includes(q) || p.village.toLowerCase().includes(q);
     }).slice(0, 6).map(p => ({ type: 'project', label: p.title, meta: p.village, data: p }));
 
-    const placeMatches = places.search(q).slice(0, 6).map(p => ({ type: 'place', label: p.name, meta: 'Settlement', data: p }));
+    const includeGlobalMatches = !!onSuggestionSelect;
+    const placeMatches = includeGlobalMatches ? places.search(q).slice(0, 6).map(p => ({ type: 'place', label: p.name, meta: 'Settlement', data: p })) : [];
+    const lsoMatches = includeGlobalMatches ? lso_offices.list({ search: q }, user).slice(0, 6).map(o => ({ type: 'lso', label: o.name, meta: o.district, data: o })) : [];
 
-    const combined = [...projectMatches, ...placeMatches];
+    const combined = includeGlobalMatches ? [...projectMatches, ...placeMatches, ...lsoMatches] : projectMatches;
     setSuggestions(combined);
-  }, [draftQuery, user]);
+  }, [draftQuery, user, onSuggestionSelect]);
 
   return (
     <div className="flex flex-wrap items-center gap-2 bg-white rounded-xl border border-border p-2.5 shadow-sm">
@@ -47,23 +49,25 @@ export default function FilterBar({ showSearch = true, onSuggestionSelect }) {
             <div className="absolute left-0 right-0 top-[calc(100%+4px)] z-[1200] bg-white border border-border rounded-xl shadow-2xl overflow-hidden">
               {suggestions.map((s, index) => (
                 <button key={`${s.type}-${s.label}-${index}`} type="button" className="w-full text-left px-3 py-2 hover:bg-stone-50 flex items-center justify-between border-b border-stone-100 last:border-none" onClick={() => {
-                  if (s.type === 'project') {
-                    set('search', s.label);
-                    if (onSuggestionSelect) onSuggestionSelect(s.data, 'project');
-                  } else {
-                    set('search', s.label);
-                    if (onSuggestionSelect) onSuggestionSelect(s.data, 'place');
-                  }
+                  set('search', '');
                   setSuggestions([]);
+
+                  if (s.type === 'project') {
+                    if (onSuggestionSelect) onSuggestionSelect(s.data, 'project');
+                  } else if (s.type === 'place') {
+                    if (onSuggestionSelect) onSuggestionSelect(s.data, 'place');
+                  } else if (s.type === 'lso') {
+                    if (onSuggestionSelect) onSuggestionSelect(s.data, 'lso');
+                  }
                 }}>
                   <span className="flex items-center gap-2">
                     <span className="rounded-full bg-akrsp-light px-1.5 py-0.5 text-[9px] font-bold text-akrsp-deep border border-akrsp-gold">
-                      {s.type === 'project' ? 'Project' : 'Place'}
+                      {s.type === 'project' ? 'Project' : s.type === 'place' ? 'Place' : 'LSO'}
                     </span>
                     <span className="text-xs font-medium text-akrsp-deep">{s.label}</span>
                   </span>
                   <span className="text-[10px] text-stone-500">
-                    {s.type === 'project' ? <span className="flex items-center gap-1"><MapPin size={11}/> {s.data.district}</span> : <span className="flex items-center gap-1"><Landmark size={11}/> {s.meta}</span>}
+                    {s.type === 'project' ? <span className="flex items-center gap-1"><MapPin size={11}/> {s.data.district}</span> : s.type === 'lso' ? <span className="flex items-center gap-1"><Landmark size={11}/> {s.meta}</span> : <span className="flex items-center gap-1"><Landmark size={11}/> {s.meta}</span>}
                   </span>
                 </button>
               ))}

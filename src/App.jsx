@@ -19,6 +19,7 @@ import Team from '@/pages/Team';
 import Notifications from '@/pages/Notifications';
 import Profile from '@/pages/Profile';
 import ProjectDetail from '@/pages/ProjectDetail';
+import CalendarPage from '@/pages/Calendar';
 
 function App() {
   return (
@@ -42,6 +43,7 @@ function App() {
                   <Route path="/cms" element={<CMS />} />
                   <Route path="/cms/:id" element={<CMS />} />
                   <Route path="/pipeline" element={<Pipeline />} />
+                  <Route path="/calendar" element={<CalendarPage />} />
                   <Route path="/team" element={<ProtectedRoute roles={['admin']}><Team /></ProtectedRoute>} />
                   <Route path="/notifications" element={<Notifications />} />
                   <Route path="/profile" element={<Profile />} />

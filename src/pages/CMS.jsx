@@ -11,13 +11,33 @@ import {
   isZoneDrawingEnabled,
   calculatePolygonAreaSqm,
   formatArea,
+  getThematic,
+  THEMATIC_SVGS,
 } from '@/lib/constants';
 import { MapContainer, TileLayer, Marker, Polygon, Polyline, useMap, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { Save, MapPin, X, Plus, CheckCircle2, RotateCcw, Edit2, Trash2 } from 'lucide-react';
 
-const pickIcon = L.divIcon({ html: '<div class="akrsp-marker"><span class="akrsp-marker-dot" style="background:#C9A24B"></span></div>', className:'akrsp-divicon', iconSize:[26,26], iconAnchor:[13,13] });
+const makeThematicPickIcon = (thematicId) => {
+  const theme = getThematic(thematicId);
+  const iconSvg = THEMATIC_SVGS[theme.id] || THEMATIC_SVGS.agriculture;
+  const html = `<div class="akrsp-marker akrsp-marker-selected">
+    <span class="akrsp-pulse-ring" style="background:${theme.color}"></span>
+    <div class="akrsp-marker-icon" style="background:${theme.color}">${iconSvg}</div>
+  </div>`;
+  return L.divIcon({ html, className: 'akrsp-divicon', iconSize: [28, 28], iconAnchor: [14, 14] });
+};
+
+const makeLsoPickIcon = () => {
+  const html = `<div class="akrsp-marker akrsp-marker-selected">
+    <span class="akrsp-pulse-ring" style="background:#14532d"></span>
+    <div class="akrsp-marker-icon" style="background:#14532d; display:flex; align-items:center; justify-content:center;">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10"/><path d="M19 21V10"/><path d="M5 10l7-7 7 7"/><path d="M7 10h10"/><path d="M7 13h10"/><path d="M7 16h10"/></svg>
+    </div>
+  </div>`;
+  return L.divIcon({ html, className: 'akrsp-divicon', iconSize: [28, 28], iconAnchor: [14, 14] });
+};
 
 const vertexIcon = L.divIcon({
   html: '<div class="w-4 h-4 bg-emerald-600 border-2 border-white rounded-full shadow-md cursor-grab active:cursor-grabbing hover:scale-125 transition-transform"></div>',
@@ -26,13 +46,14 @@ const vertexIcon = L.divIcon({
   iconAnchor: [8, 8],
 });
 
-function ClickLayer({ onPick }) {
+function ClickLayer({ onPick, onDoublePick }) {
   useMapEvents({
-    click(e){
-      if (e && e.latlng) {
-        onPick(e.latlng);
-      }
-    }
+    click(e) {
+      if (e && e.latlng) onPick(e.latlng);
+    },
+    dblclick(e) {
+      if (e && e.latlng && onDoublePick) onDoublePick(e.latlng);
+    },
   });
   return null;
 }
@@ -97,6 +118,21 @@ export default function CMS() {
 
   const set = (k,v) => setForm(f => ({ ...f, [k]: v }));
   const setLso = (k,v) => setLsoForm(f => ({ ...f, [k]: v }));
+
+  const handleLocationPick = (latlng) => {
+    if (!latlng) return;
+    set('latitude', Number(latlng.lat.toFixed(5)));
+    set('longitude', Number(latlng.lng.toFixed(5)));
+  };
+
+  const handleLsoLocationPick = (latlng) => {
+    if (!latlng) return;
+    setLso('latitude', Number(latlng.lat.toFixed(5)));
+    setLso('longitude', Number(latlng.lng.toFixed(5)));
+  };
+
+  const selectedLocationIcon = useMemo(() => makeThematicPickIcon(form.thematic_area), [form.thematic_area]);
+  const selectedLsoLocationIcon = useMemo(() => makeLsoPickIcon(), []);
 
   const handleImages = (files) => {
     const imgs = [...files].slice(0,5).map(f => URL.createObjectURL(f));
@@ -331,8 +367,15 @@ export default function CMS() {
             <div className="flex-1 h-56 rounded-lg overflow-hidden border border-border relative">
               <MapContainer center={[form.latitude || 35.9, form.longitude || 74.3]} zoom={9} className="w-full h-full" style={{background:'#e8efe9'}}>
                 <TileLayer url={pickerLayer.url} attribution={pickerLayer.attribution} maxZoom={pickerLayer.maxZoom} />
-                <ClickLayer onPick={(ll)=>{ set('latitude',Number(ll.lat.toFixed(5))); set('longitude',Number(ll.lng.toFixed(5))); }} />
+                <ClickLayer onPick={handleLocationPick} onDoublePick={handleLocationPick} />
                 <MapCenterController center={[form.latitude, form.longitude]} />
+                {Number.isFinite(form.latitude) && Number.isFinite(form.longitude) && (
+                  <Marker
+                    key={`${form.latitude}-${form.longitude}`}
+                    position={[form.latitude, form.longitude]}
+                    icon={selectedLocationIcon}
+                  />
+                )}
               </MapContainer>
 
               {/* Layer switcher control (Bug 1 fix) */}
@@ -558,6 +601,122 @@ export default function CMS() {
           <button type="submit" className="h-10 px-5 rounded-lg bg-akrsp-deep text-white text-sm font-medium hover:bg-akrsp-deep/90 flex items-center gap-2"><Save size={15}/> {editing?'Update Project':'Save Project'}</button>
         </div>
       </form>
+
+      <div className="mt-8 bg-white rounded-xl border border-border shadow-sm p-5">
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <div>
+            <h3 className="text-lg font-semibold text-akrsp-deep">LSO Office Locations</h3>
+            <p className="text-xs text-muted-foreground">Manage office pins separately from project markers. This section is independent from project creation.</p>
+          </div>
+          <span className="text-[10px] font-medium px-2 py-1 rounded bg-emerald-100 text-emerald-800 border border-emerald-300">Separate LSO section</span>
+        </div>
+
+        <form onSubmit={saveLso} className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="md:col-span-2">
+              <label className="text-xs font-medium text-akrsp-deep">LSO Office Name *</label>
+              <input required value={lsoForm.name} onChange={e=>setLso('name',e.target.value)} className="mt-1 w-full h-10 px-3 rounded-lg border border-border text-sm" />
+            </div>
+            <div>
+              <label className="text-xs font-medium text-akrsp-deep">District *</label>
+              <select value={lsoForm.district} onChange={e=>setLso('district',e.target.value)} className="mt-1 w-full h-10 px-3 rounded-lg border border-border text-sm">
+                {districtOpts.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className="text-xs font-medium text-akrsp-deep">Village</label>
+              <input value={lsoForm.village} onChange={e=>setLso('village',e.target.value)} className="mt-1 w-full h-10 px-3 rounded-lg border border-border text-sm" />
+            </div>
+            <div>
+              <label className="text-xs font-medium text-akrsp-deep">Contact Person</label>
+              <input value={lsoForm.contact_person} onChange={e=>setLso('contact_person',e.target.value)} className="mt-1 w-full h-10 px-3 rounded-lg border border-border text-sm" />
+            </div>
+            <div>
+              <label className="text-xs font-medium text-akrsp-deep">Contact Number</label>
+              <input value={lsoForm.contact_number} onChange={e=>setLso('contact_number',e.target.value)} className="mt-1 w-full h-10 px-3 rounded-lg border border-border text-sm" />
+            </div>
+          </div>
+
+          <div className="border-t border-border pt-4">
+            <div className="flex items-center justify-between mb-2">
+              <div>
+                <label className="text-xs font-semibold text-akrsp-deep">LSO Office Map Pin</label>
+                <p className="text-[11px] text-muted-foreground">Click or double-click the map to place the office icon. The pin is separate from project thematic markers.</p>
+              </div>
+            </div>
+
+            <div className="flex flex-col md:flex-row gap-3">
+              <div className="flex-1 h-56 rounded-lg overflow-hidden border border-border relative">
+                <MapContainer center={[lsoForm.latitude || 35.9, lsoForm.longitude || 74.3]} zoom={9} className="w-full h-full" style={{ background: '#e8efe9' }}>
+                  <TileLayer url={MAP_LAYERS[0].url} attribution={MAP_LAYERS[0].attribution} maxZoom={MAP_LAYERS[0].maxZoom} />
+                  <ClickLayer onPick={handleLsoLocationPick} onDoublePick={handleLsoLocationPick} />
+                  <MapCenterController center={[lsoForm.latitude, lsoForm.longitude]} />
+                  {Number.isFinite(lsoForm.latitude) && Number.isFinite(lsoForm.longitude) && (
+                    <Marker
+                      key={`lso-${lsoForm.latitude}-${lsoForm.longitude}`}
+                      position={[lsoForm.latitude, lsoForm.longitude]}
+                      icon={selectedLsoLocationIcon}
+                    />
+                  )}
+                </MapContainer>
+              </div>
+              <div className="flex gap-2 md:flex-col md:w-32">
+                <div className="flex-1">
+                  <label className="text-[10px] text-muted-foreground">Latitude</label>
+                  <input type="number" step="0.0001" value={lsoForm.latitude} onChange={e => setLso('latitude', e.target.value === '' ? '' : Number(e.target.value))} className="w-full h-9 px-2 rounded-lg border border-border text-xs" />
+                </div>
+                <div className="flex-1">
+                  <label className="text-[10px] text-muted-foreground">Longitude</label>
+                  <input type="number" step="0.0001" value={lsoForm.longitude} onChange={e => setLso('longitude', e.target.value === '' ? '' : Number(e.target.value))} className="w-full h-9 px-2 rounded-lg border border-border text-xs" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {lsoError && <div className="bg-destructive/5 border border-destructive/20 text-destructive rounded-lg px-4 py-3 text-sm">{lsoError}</div>}
+          {lsoSaved && <div className="bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-lg px-4 py-3 text-sm">LSO office saved successfully.</div>}
+
+          <div className="flex items-center justify-end gap-3 pt-2 border-t border-border">
+            <button type="button" onClick={() => { setLsoForm({ id: null, name:'', district: districtOpts[0]?.id || '', village:'', latitude:35.9, longitude:74.3, contact_person:'', contact_number:'' }); setLsoError(''); setLsoSaved(false); }} className="h-10 px-4 rounded-lg border border-border text-sm text-akrsp-deep hover:bg-muted">Reset</button>
+            <button type="submit" className="h-10 px-5 rounded-lg bg-emerald-700 text-white text-sm font-medium hover:bg-emerald-800 flex items-center gap-2"><Save size={15}/> {lsoEditor ? 'Update LSO Office' : 'Save LSO Office'}</button>
+          </div>
+        </form>
+
+        {lsoRows.length > 0 && (
+          <div className="mt-6 border border-border rounded-xl overflow-hidden">
+            <div className="bg-stone-50 border-b border-border px-4 py-3 text-xs font-semibold text-akrsp-deep">Saved LSO Offices</div>
+            <div className="overflow-x-auto">
+              <table className="min-w-full text-sm">
+                <thead className="bg-stone-50 text-left text-[11px] uppercase tracking-wide text-stone-500">
+                  <tr>
+                    <th className="px-4 py-3 font-medium">Name</th>
+                    <th className="px-4 py-3 font-medium">District</th>
+                    <th className="px-4 py-3 font-medium">Village</th>
+                    <th className="px-4 py-3 font-medium">Coordinates</th>
+                    <th className="px-4 py-3 font-medium text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {lsoRows.map(row => (
+                    <tr key={row.id} className="border-t border-border align-top">
+                      <td className="px-4 py-3 font-medium text-akrsp-deep">{row.name}</td>
+                      <td className="px-4 py-3 text-stone-600">{row.district}</td>
+                      <td className="px-4 py-3 text-stone-600">{row.village || '-'}</td>
+                      <td className="px-4 py-3 font-mono text-[11px] text-stone-600">{Number(row.latitude).toFixed(4)}, {Number(row.longitude).toFixed(4)}</td>
+                      <td className="px-4 py-3 text-right">
+                        <div className="flex justify-end gap-2">
+                          <button type="button" onClick={() => editLso(row)} className="h-8 px-2.5 rounded border border-stone-300 bg-white text-stone-700 text-[11px] font-medium hover:bg-stone-100">Edit</button>
+                          <button type="button" onClick={() => removeLso(row.id)} className="h-8 px-2.5 rounded border border-red-200 bg-white text-red-600 text-[11px] font-medium hover:bg-red-50">Delete</button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
